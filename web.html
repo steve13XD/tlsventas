@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asistente de Ventas | Toulouse Lautrec</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-color: #0f0f0f;
+            color: #fff;
+        }
+
+        header {
+            background: linear-gradient(90deg, #e10a17, #ff5c00);
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            color: #ffb84d;
+            text-align: center;
+        }
+
+        label {
+            font-weight: 600;
+            color: #ffb84d;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #2a2a2a;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .sede-info {
+            display: none;
+            background: rgba(255, 184, 77, 0.1);
+            border-left: 4px solid #ffb84d;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #ffda91;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        /* 🟡 NUEVO: Animación suave para la burbuja */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group label {
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .checkbox-group label:hover {
+            background: #3b3b3b;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        button {
+            flex: 1;
+            min-width: 150px;
+            background: #ffb84d;
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #ffd480;
+        }
+
+        .btn-limpiar {
+            background: #444;
+            color: #fff;
+        }
+
+        .btn-limpiar:hover {
+            background: #666;
+        }
+
+        .resultado {
+            display: none;
+            margin-top: 30px;
+            background: #252525;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .bloque {
+            border-top: 1px solid #444;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .bloque h3 {
+            color: #ffb84d;
+        }
+
+        iframe {
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .links a {
+            color: #4ecdc4;
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>🎓 Asistente de Ventas – Toulouse Lautrec</header>
+
+    <main>
+        <h2>Filtrar información del cliente</h2>
+
+        <label for="carrera">Carrera:</label>
+        <select id="carrera" onchange="mostrarSedes()">
+            <option value="">Seleccione una carrera</option>
+
+            <optgroup label="🎬 Mundo Comunicaciones">
+                <option value="CAM">Comunicación Audiovisual Multimedia 4 años</option>
+                <option value="CA">Comunicación Audiovisual 3 años</option>
+                <option value="FID">Fotografía e Imagen Digital 3 años</option>
+                <option value="FYDI">Fotografía y dirección de la imagen 4 años</option>
+                <option value="PMD">Publicidad y Marketing Digital 4 años </option>
+                <option value="PUBMD">Publicidad y Medios Digitales 3 años</option>
+                <option value="CINE">Cinematografía</option>
+            </optgroup>
+
+            <optgroup label="🎨 Mundo Diseño">
+                <option value="AI">Arquitectura de Interiores 4 años</option>
+                <option value="DI">Diseño de Interiores 3 años</option>
+                <option value="DDG">Dirección y Diseño Gráfico 4 años</option>
+                <option value="DG">Diseño Gráfico 3 años</option>
+                <option value="DDP">Dirección y Diseño Publicitario 4 años</option>
+                <option value="GPA">Dirección y gestión de proyectos animados 4 años</option>
+                <option value="AD">Animación Digital 3 años</option>
+                <option value="GPV">Dirección y gestión de proyectos de videojuegos 4 años</option>
+                <option value="DVJ">Diseño de Videojuegos y Entretenimiento Digital 3 años</option>
+                <option value="DPIT">Diseño de Producto e Innovación Tecnológica 4 años</option>
+                <option value="DGM">Diseño y Gestión de la Moda 4 años</option>
+
+            </optgroup>
+
+            <optgroup label="💼 Mundo Negocios e Innovación">
+                <option value="DITP">Dirección de Innovación y Transformación Empresarial 4 años</option>
+                <option value="NDI">Dirección de Negocios Digitales e Innovación 4 años</option>
+                <option value="MKT">Marketing 3 años</option>
+                <option value="MEI">Marketing Estratégico e Innovación 4 años</option>
+            </optgroup>
+        </select>
+        <div id="sedeInfo" class="sede-info"></div>
+
+        <label>Prioridades del cliente:</label>
+        <div class="checkbox-group">
+            <label><input type="checkbox" value="desconoce"> No sabe de qué trata la carrera</label>
+            <label><input type="checkbox" value="diferencia"> Qué ofrece frente a la competencia</label>
+            <label><input type="checkbox" value="practicas"> Prácticas (proyectos)</label>
+            <label><input type="checkbox" value="prestigio"> Prestigio (calidad educativa)</label>
+            <label><input type="checkbox" value="docentes"> Docentes</label>
+            <label><input type="checkbox" value="laboratorios"> Laboratorios</label>
+            <label><input type="checkbox" value="empleabilidad"> Empleabilidad</label>
+            <label><input type="checkbox" value="internacionalidad"> Internacionalidad</label>
+            <label><input type="checkbox" value="comunidad"> Comunidad creativa</label>
+            <label><input type="checkbox" value="grado"> Grado y título</label>
+            <label><input type="checkbox" value="exito"> Gente de éxito (testimoniales)</label>
+        </div>
+
+        <div class="button-group">
+            <button onclick="mostrarInfo()">Mostrar información</button>
+            <button class="btn-limpiar" onclick="limpiarFiltros()">Limpiar filtros</button>
+        </div>
+
+        <div class="resultado" id="resultado"></div>
+    </main>
+
+    <script>
+
+        const sedesPorCarrera = {
+            CINE: ["Chacarilla", "Magdalena"],
+            CA: ["Chacarilla", "Magdalena"],
+            CAM: ["Chacarilla", "Magdalena"],
+            FID: ["Chacarilla", "Magdalena"],
+            FYDI: ["Chacarilla", "Magdalena"],
+            PMD: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            PUBMD: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            AI: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            DI: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            DDG: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            DG: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            DDP: ["Chacarilla", "Magdalena", "Virtual"],
+            GPA: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            AD: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            GPV: ["Chacarilla", "Magdalena", "Virtual"],
+            DVJ: ["Chacarilla", "Magdalena", "Virtual"],
+            DPIT: ["Chacarilla"],
+            DGM: ["Chacarilla", "Magdalena", "Arequipa"],
+            DITP: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            NDI: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            MKT: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"],
+            MEI: ["Chacarilla", "Magdalena", "Virtual", "Arequipa"]
+        };
+
+        function mostrarSedes() {
+            const carrera = document.getElementById("carrera").value;
+            const sedeInfo = document.getElementById("sedeInfo");
+
+            if (!carrera) {
+                sedeInfo.style.display = "none";
+                return;
+            }
+
+            const sedes = sedesPorCarrera[carrera] || [];
+            if (sedes.length > 0) {
+                sedeInfo.innerHTML = `📍 <strong>Sedes disponibles:</strong> ${sedes.join(", ")}`;
+                sedeInfo.style.display = "block";
+            } else {
+                sedeInfo.innerHTML = "⚠️ No hay información disponible para esta carrera.";
+                sedeInfo.style.display = "block";
+            }
+        }
+        const baseDatos = {
+            CINE: {},
+            CA: {},
+            CAM: {},
+            FID: {},
+            FYDI: {},
+            PMD: {},
+            PUBMD: {},
+            AI: {},
+            DI: {},
+            DDG: {},
+            DG: {},
+            DDP: {},
+            GPA: {},
+            AD: {},
+            GPV: {},
+            DVJ: {},
+            DPIT: {},
+            DGM: {},
+            DITP: {},
+            NDI: {},
+            MKT: {},
+            MEI: {},
+        };
+
+        // Relleno para una carrera:
+        baseDatos.CAM = {
+            desconoce: {
+                texto: "Con 7 cursos especializados en transmedia, te convertirás en un gestor y director de productos audiovisuales que domina estrategia, producción y narrativa digital con enfoque en el mercado.\n\nAprenderás a usar herramientas profesionales como Nuke y DaVinci Resolve, y producirás videoclips para artistas reales en el Taller de Integración Multimedia.\n\nAdemás, podrás ser parte del Lima Web Fest, el primer festival global de contenidos digitales creado por Toulouse, donde tu talento se conecta con el mundo.",
+            },
+            diferencia: {
+                texto: "Toulouse Lautrec se diferencia por su enfoque en la creatividad, la tecnología y la conexión real con la industria. Aquí un resumen frente a las principales instituciones competidoras:\n\n\
+🎓 **UPC:** TLS ofrece 4 años de carrera + Innovation Challenge (vs. 5 años con tesis en UPC), 7 cursos en Transmedia (vs. 4), formación en Inteligencia Artificial aplicada al audiovisual y acceso al Lima Web Fest — el primer festival global de contenidos digitales con +20 países —, mientras que UPC solo tiene el Festival MIRA limitado a su comunidad.\n\n\
+🎥 **UPN:** TLS inicia desde el primer ciclo con cursos prácticos como Taller de Preproducción Audiovisual (UPN empieza con cursos generales). Ofrecemos 4 certificaciones modulares (vs. 2 en UPN), 7 cursos en Transmedia, proyectos reales con marcas y acceso a la licenciatura internacional en la Universidad de Palermo.\n\n\
+🎬 **ISIL:** TLS forma especialistas creativos, no solo técnicos. Ofrecemos 4 certificaciones modulares (vs. 3 en ISIL), 7 cursos en Transmedia, uso de IA aplicada y proyectos con clientes reales desde el inicio. ISIL se enfoca en negocios, TLS en creatividad — la habilidad más demandada según el Foro Económico Mundial.\n\n\
+📺 **Cibertec:** TLS combina creatividad y tecnología. Contamos con 4 certificaciones modulares (vs. 3 en Cibertec), somos pioneros en Nuke y DaVinci Resolve, realizamos videoclips reales y formación con IA aplicada. Mientras Cibertec se centra en tecnología, TLS desarrolla pensamiento creativo y experiencia en producción global.\n\n\
+🎞️ **IPP:** TLS ofrece una formación integral con enfoque creativo e internacional, con 4 certificaciones modulares (vs. 3 en IPP), IA aplicada, 7 cursos en Transmedia y participación en el Lima Web Fest. IPP se orienta más hacia publicidad, mientras que TLS abarca toda la producción audiovisual con proyección internacional.",
+            },
+            practicas: {
+                texto: "En CAM creemos en tu talento y te impulsamos a crear proyectos que inspiran, emocionan y transforman. Desde el primer día vivirás experiencias reales que te conectan con la industria y te preparan para dejar huella en el mundo.\n\n🎬 Historias que viajan: Nuestros documentales y cortometrajes, como “La Quinta Criolla”, “Mi Raza en los Ojos del Mundo” y “Violeta”, han sido reconocidos en festivales internacionales por su creatividad y mensaje social.\n\n🎶 Producción con impacto: Estudiantes CAM han producido videoclips para artistas como Sasha & Qaya, alcanzando millones de vistas y demostrando el poder de la producción audiovisual.\n\n💡 Creatividad con propósito: Creamos campañas y proyectos junto a ONG, instituciones y empresas reales —como Atrévete Emprende, PRODUCE y ECOCINE— que promueven el cambio social, ambiental y tecnológico.\n\n⭐ Lima Web Fest: Somos organizadores del primer festival global de contenidos digitales, donde creadores de más de 20 países comparten su talento e innovación.\n\nEn CAM no solo aprendes a crear, aprendes a transformar con tu creatividad.",
+
+            },
+            prestigio: {
+                texto: "Toulouse Lautrec ha sido reconocida entre las 100 instituciones educativas más innovadoras del mundo en el ranking WURI 2025, junto a Harvard y MIT. Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en alcanzar este logro, validando nuestro modelo educativo y compromiso con una formación que transforma.\n\n🎬 En TLS vivirás la experiencia del aprendizaje práctico con +600 horas de rodaje por ciclo, equipos profesionales y acceso a estudios de televisión, laboratorios de Cintiqs y espacios creativos. Desde el primer ciclo dominarás cámaras, iluminación y sonido, produciendo contenido real para plataformas como TikTok, Instagram y YouTube.\n\n🚀 Pioneros en el uso de Nuke y DaVinci Resolve en Perú, aprenderás a crear efectos visuales y colorización profesional, y podrás dirigir videoclips reales en el Taller de Integración Multimedia, desarrollando proyectos con artistas reconocidos.\n\n💡 Nuestra infraestructura cuenta con tecnología de vanguardia: cámaras Blackmagic, luces ARRI, Newtek-Tricaster para producción en vivo, y software líder como Adobe Premiere, After Effects, Cinema 4D y ZBrush.\n\n👩‍🏫 Guiado por docentes con trayectoria internacional como Gonzalo Gayoso, Nathaly Vergara y Ricardo 'Rick' Núñez, aprenderás de profesionales galardonados en Cannes, Ojo de Iberoamérica y festivales internacionales.\n\nEn Toulouse, estudias con estándares globales, docentes inspiradores y herramientas que te preparan para liderar el futuro de la industria audiovisual."
+            },
+            docentes: {
+                texto: "Aprende de docentes que marcan la diferencia en la industria audiovisual.\n\n🎬 Gonzalo Gayoso: Productor general del proyecto que trajo de vuelta la voz de Pedro Suárez-Vértiz con inteligencia artificial, en colaboración con Yoleit.\n\n✍️ Nathaly Vergara Adrianzén: Guionista y directora ganadora de múltiples Premios Nacionales de Desarrollo de Largometraje y Piloto de Series de Ficción del Ministerio de Cultura.\n\n🎧 Ricardo “Rick” Núñez Maldonado: Director de sonido con más de 35 años de experiencia, ganador en Cannes y Ojo de Iberoamérica. Ha trabajado en películas como 'El Buen Pedro' y 'Perú Tesoro Escondido'.\n\n🎥 José Fernández del Río: Director y guionista premiado en festivales internacionales como el John Balan Fest y beneficiario de fondos de Ibermedia y MINCUL.\n\n🎞️ Silvana Alarcón: Directora y productora reconocida en festivales de México, Italia y Perú, ganadora del Premio Illa al Mejor Cortometraje de Innovación.\n\n🌍 Carlos Ormeño: Director y guionista con residencias internacionales en San Sebastián y Francia, conectando el talento peruano con la industria global."
+            },
+            laboratorios: {
+                texto: "En Toulouse Lautrec, tu creatividad cobra vida en espacios diseñados para la innovación y la práctica profesional.\n\n🎨 Laboratorios equipados con tabletas Wacom Cintiq para ilustración y animación, y el Creative Space, un entorno multidisciplinario para experimentar en producción audiovisual y diseño digital.\n\n🎥 Accede a dos estudios de televisión, islas de edición y colorización, y cabinas de audio profesional en la sede Chacarilla.\n\n💡 Equipamiento de alto nivel: luces ARRI —referentes en la industria cinematográfica—, cámaras Blackmagic y 4K para producciones de calidad superior, además del sistema Newtek-Tricaster para transmisiones en vivo, mezcla de cámaras y chroma key.\n\nUn entorno profesional donde cada idea puede convertirse en una gran producción."
+            },
+            empleabilidad: {
+                texto: "Impulsa tu carrera desde el primer ciclo con nuestras certificaciones modulares que te preparan para trabajar antes de graduarte:\n\n✅ 1.er año → Pre-Producción de Contenidos Audiovisuales: Asistente de Producción, Asistente de Cámara.\n✅ 2.º año → Producción y Realización de Contenidos Audiovisuales: Coordinador de Producción, Asistente de Rodaje, Realizador Independiente.\n✅ 3.er año → Postproducción Multimedia: Asistente de Edición y Postproducción, Especialista en Corrección de Color y Efectos Visuales.\n✅ 4.º año → Gestión y Distribución de Proyectos Transmedia: Coordinador de Producción, Productor de Contenidos Transmedia.\n\nDestaca en el mercado laboral con una formación única en creatividad, liderazgo e innovación. Nuestra malla incluye 12 cursos exclusivos que te preparan para el futuro del empleo, integrando Inteligencia Artificial y herramientas de producción desde el primer ciclo.\n\nConéctate con líderes globales del sector en Toulouse Talks y Creativos Conectados, como Dado Galdieri (Bloomberg News, The New York Times), Gisela Leyva (SPN USA) y Rubén Ahomed (Grupo La República).\n\nCampo laboral: canales de TV, plataformas de streaming, productoras audiovisuales, agencias, empresas públicas o privadas, cine, postproducción o tu propio emprendimiento.\n\nAdemás, accede a nuestros servicios de empleabilidad: asesorías personalizadas, ofertas laborales exclusivas, charlas de impulso profesional y un comité empresarial que conecta el talento TLS con las oportunidades del mercado."
+            },
+            internacionalidad: {
+                texto: "🌍 CONTINUIDAD ACADÉMICA\n\nTu formación en Comunicación Audiovisual Multimedia trasciende fronteras. Gracias a nuestros convenios internacionales, podrás continuar tus estudios y obtener el **título de Licenciado/a en Diseño o en Negocios de Comunicación y Diseño** en la **Universidad de Palermo (Argentina)**.\n\n🎓 Vive una experiencia global con clases espejo, masterclasses con líderes creativos, proyectos colaborativos y cursos de verano e invierno en instituciones de prestigio.\n\n🌎 Experiencias internacionales:\n\n🇦🇷 Argentina – Universidad de Palermo (UP): Licenciatura.\n🇨🇱 Chile – Universidad de las Américas (UDLA): Masterclass y clases espejo.\n🇺🇸 Estados Unidos – New York Film Academy (NYFA): Masterclass y programas de máster.\n🇨🇦 Canadá – Vancouver Film School (VFS): Cursos de verano e invierno.\n🇨🇴 Colombia – Areandina y UTadeo: Masterclass y clases espejo.\n\nUna carrera con visión internacional que te conecta con creativos del mundo y amplía tus oportunidades académicas y profesionales."
+            },
+            comunidad: {
+                texto: "Nuestros estudiantes y egresados destacan por su talento, innovación y presencia en la industria audiovisual y digital.\n\n🎬 Sebastián León Prado – Director Creativo en BRND y creador de 'El Mundo de Rabbit', con más de 180,000 seguidores y colaboraciones con Nike, Jack Daniel's, Puma, BBVA y más.\n\n🎥 Ana Torres Gigante – Jefa de Producción con experiencia en cinco largometrajes y colaboraciones con agencias como Circus Grey y Mayo Group Perú.\n\n🚁 Giancarlo Segovia – Data Manager y Piloto de Dron especializado en rodajes cinematográficos y comerciales, optimizando procesos técnicos y creativos.\n\n📱 Oziie Moreno – Creador de Contenidos Digitales para marcas como IShop y Adidas, integrando storytelling, tecnología y entretenimiento en campañas de alto impacto."
+            },
+            grado: {
+                texto: "🎓 RUTA DE GRADOS Y TÍTULOS\n\nNuestra ruta académica te acompaña desde la formación técnica hasta el reconocimiento profesional oficial por SUNEDU.\n\n1️⃣ Finaliza tu carrera profesional de 4 años en una Escuela de Educación Superior Tecnológica, obteniendo una sólida base técnica y creativa.\n\n2️⃣ Ingresa al programa Creative Lab, un espacio de profundización diseñado para egresados que buscan obtener el **Grado de Bachiller**, reconocido por SUNEDU.\n\n3️⃣ Desarrolla tu **Tesis Creativa**, donde aplicarás innovación y estrategia para alcanzar el **Título Profesional de Licenciado**, el máximo reconocimiento académico que impulsa tu crecimiento profesional.\n\n✅ Resultado final: **Grado de Bachiller SUNEDU + Título Profesional de Licenciado**, ampliando tus oportunidades laborales, académicas y creativas."
+            },
+            exito: {
+                texto: "🎬 VIDEOS DESTACADOS\n\nExplora el talento, la creatividad y las experiencias que hacen única a la carrera de Comunicación Audiovisual Multimedia. Sumérgete en nuestros contenidos audiovisuales y descubre cómo nuestros estudiantes y egresados transforman ideas en grandes producciones.",
+                links: [
+                    {
+                        nombre: "🎥 Sebastián León Prado 'Rabbit'",
+                        url: "https://www.youtube.com/watch?v=uHI57krRkY8&t=1s"
+                    },
+                    {
+                        nombre: "🎬 Ana Torres Gigante",
+                        url: "https://www.youtube.com/watch?v=gxJRWBE1IfM"
+                    }]
+            },
+
+        };
+
+        baseDatos.CINE = {
+            desconoce: {
+                texto: "🎬 Vive el cine desde adentro.\n\n\
+En Toulouse Lautrec aprenderás a dominar todo el proceso cinematográfico —de la idea al estreno—, produciendo tu propio largometraje como proyecto final.\n\n\
+Con tecnología de nivel profesional como **cámaras RED Dragon, Blackmagic y DaVinci Resolve**, y la oportunidad de brillar en el **Lima Web Fest**, tu talento se proyecta hacia el mundo.\n\n\
+Conecta con la industria desde el primer día y haz que tu pasión se convierta en una carrera de impacto internacional.",
+            },
+            diferencia: {
+                texto: "FALTAAAAA Toulouse Lautrec se diferencia por su enfoque en la creatividad, la tecnología y la conexión real con la industria. Aquí un resumen frente a las principales instituciones competidoras:\n\n\
+🎓 **UPC:** TLS ofrece 4 años de carrera + Innovation Challenge (vs. 5 años con tesis en UPC), 7 cursos en Transmedia (vs. 4), formación en Inteligencia Artificial aplicada al audiovisual y acceso al Lima Web Fest — el primer festival global de contenidos digitales con +20 países —, mientras que UPC solo tiene el Festival MIRA limitado a su comunidad.\n\n\
+🎥 **UPN:** TLS inicia desde el primer ciclo con cursos prácticos como Taller de Preproducción Audiovisual (UPN empieza con cursos generales). Ofrecemos 4 certificaciones modulares (vs. 2 en UPN), 7 cursos en Transmedia, proyectos reales con marcas y acceso a la licenciatura internacional en la Universidad de Palermo.\n\n\
+🎬 **ISIL:** TLS forma especialistas creativos, no solo técnicos. Ofrecemos 4 certificaciones modulares (vs. 3 en ISIL), 7 cursos en Transmedia, uso de IA aplicada y proyectos con clientes reales desde el inicio. ISIL se enfoca en negocios, TLS en creatividad — la habilidad más demandada según el Foro Económico Mundial.\n\n\
+📺 **Cibertec:** TLS combina creatividad y tecnología. Contamos con 4 certificaciones modulares (vs. 3 en Cibertec), somos pioneros en Nuke y DaVinci Resolve, realizamos videoclips reales y formación con IA aplicada. Mientras Cibertec se centra en tecnología, TLS desarrolla pensamiento creativo y experiencia en producción global.\n\n\
+🎞️ **IPP:** TLS ofrece una formación integral con enfoque creativo e internacional, con 4 certificaciones modulares (vs. 3 en IPP), IA aplicada, 7 cursos en Transmedia y participación en el Lima Web Fest. IPP se orienta más hacia publicidad, mientras que TLS abarca toda la producción audiovisual con proyección internacional.",
+            },
+            practicas: {
+                texto: "🎥 CREA, PRODUCE Y DEJA HUELLA.\n\n\
+En Toulouse Lautrec confiamos en tu talento y te impulsamos a vivir experiencias que desafían tu creatividad y te conectan con el mundo profesional desde el primer día.\n\n\
+Nuestros estudiantes han llevado sus producciones a festivales internacionales con obras que demuestran técnica, sensibilidad y visión cinematográfica:\n\n\
+🎬 **‘El Banquete’** – Largometraje producido íntegramente por estudiantes, nominado en la Competencia Peruana del Festival Internacional Lima Alterna. Una historia potente sobre las dinámicas humanas y sociales del poder.\n\n\
+🎞️ **‘La Nueva Corriente’** – Cortometraje seleccionado por la *Lift-Off Global Network (UK)*, destacando por su ritmo visual y originalidad en la narrativa contemporánea.\n\n\
+🌈 **‘Un Sueño a Color’** – Corto que aborda la esperanza y la reinvención, proyectado en el *Festival Internacional de Cine Austral*, conquistando al público con su propuesta estética y emocional.\n\n\
+🏠 **‘Refugio’** – Historia íntima sobre la búsqueda de un nuevo comienzo, reconocida también por la *Lift-Off Global Network* por su sensibilidad y dirección artística.\n\n\
+💡 **‘Renacer’** – Documental realizado junto a la Asociación Atrévete Emprende, que da visibilidad a pacientes con cáncer en su proceso de reinserción laboral, reflejando el poder del cine como herramienta de cambio.\n\n\
+🚀 Y como broche de oro, participa en el **Lima Web Fest**, el primer festival global de contenidos digitales creado por Toulouse, donde creadores de más de 20 países comparten innovación, talento y pasión.\n\n\
+Aquí no solo aprendes a contar historias. Aprendes a transformar el mundo con ellas."
+            },
+
+            prestigio: {
+                texto: "🌟 **Toulouse Lautrec** es la primera Escuela de Educación Superior del Perú y Latinoamérica reconocida entre las **100 instituciones más innovadoras del mundo** (Ranking WURI 2025), junto a Harvard y MIT.\n\n🎥 Aquí tu talento se proyecta en grande: serás parte de una carrera donde tu **proyecto final es un largometraje completo**, producido con acompañamiento experto y con la posibilidad de competir en festivales nacionales e internacionales.\n\n💡 Domina la narrativa, la dirección y la postproducción con herramientas profesionales como **DaVinci Resolve, Nuke, Adobe Premiere y After Effects**.\n\n🚀 En Toulouse no solo aprendes a hacer cine, aprendes a **contar historias que trascienden**, combinando arte, técnica y estrategia para destacar en la industria audiovisual global."
+            },
+            docentes: {
+                texto: "🎓 **Aprende de quienes hacen cine en grande.** Nuestros docentes no solo enseñan, sino que viven la industria desde dentro.\n\n🎥 **Ana Lucía Morgan:** Productora de *Transformers 7: El despertar de las bestias*, una de las mayores producciones internacionales filmadas en Perú.\n\n🎶 **Ricardo Núñez Morales:** Compositor y director creativo, ganador a Mejor Banda Sonora en el *Uruvatti International Film Festival (India, 2021)*. Reconocido en Cannes, FIAP, Ojo de Iberoamérica y el New York Festival.\n\n🖋️ **Carlos Ormeño:** Guionista y director con residencias internacionales en San Sebastián, Berlín, Locarno y Moulin d’Andé. Forma parte de La Fiebre Films y es becado por el Festival de Cine de Berlín.\n\n🎬 **Silvana Alarcón:** Directora premiada en México, Italia y Perú, fundadora de *El Celuloide Producciones* y *Las Olas Films*. Reconocida por el Ministerio de Cultura del Perú.\n\n🎞️ **Rocío Lladó:** Cineasta reconocida por el Congreso de la República. Ganadora del Concurso Nacional de Largometraje (MINCUL 2023) y directora de su propia productora cinematográfica.\n\n✨ En Toulouse Lautrec, aprendes de referentes que inspiran, crean y transforman el cine peruano e internacional."
+            },
+
+            laboratorios: {
+                texto: "🎥 **Vive la experiencia de un set profesional desde el primer ciclo.** En Toulouse Lautrec, tu formación se desarrolla con tecnología de nivel cinematográfico.\n\n🎨 **Laboratorio de Cintiqs:** Crea y anima con tabletas Wacom Cintiq, las mismas que usan los grandes estudios internacionales.\n\n🚀 **Creative Space:** Un espacio donde la creatividad se encuentra con la innovación. Experimenta con realidad virtual, inteligencia artificial, drones e IoT para llevar tus ideas al siguiente nivel.\n\n🎬 **Estudios de Televisión:** Graba cortos, documentales o spots en dos sets profesionales con iluminación, cámaras y sonido de alta gama.\n\n🎞️ **Islas de Edición y Colorización:** Da el toque final a tus proyectos con **DaVinci Resolve y After Effects**, logrando calidad cinematográfica.\n\n🎧 **Cabinas de Audio Digital:** Graba y mezcla sonido profesional, creando experiencias inmersivas con diseño sonoro y musicalización.\n\n💡 **Equipamiento de alto nivel:** Cámaras **RED Dragon, Blackmagic PRO 6K, EVA ONE y C100**, luces LED, micrófonos y grabadoras digitales —las mismas herramientas que usa la industria para producir cine, series y publicidad profesional.\n\nEn Toulouse, tu creatividad se potencia con la tecnología que mueve al mundo del cine."
+            },
+
+            empleabilidad: {
+                texto: "🚀 **Empleabilidad que impulsa tu futuro desde el primer año.**\n\n\
+En Cinematografía Toulouse Lautrec te preparas para destacar en la industria desde el inicio, obteniendo **4 certificaciones modulares** que avalan tu crecimiento profesional:\n\n\
+✅ 1.er año → Técnica de Preproducción Cinematográfica → Asistente de Producción, Asistente de Cámara.\n\
+✅ 2.º año → Producción Cinematográfica → Coordinador de Producción, Asistente de Rodaje.\n\
+✅ 3.er año → Realización y Postproducción Cinematográfica → Realizador Audiovisual, Asistente de Edición Junior.\n\n\
+🎤 **Toulouse Talks:** Conecta con referentes globales como **Livia Pinaud**, productora de *Nomade 7* (Amazon Prime) y ganadora de más de 40 premios internacionales, quien comparte su visión sobre cómo las plataformas digitales están transformando la narrativa audiovisual.\n\n\
+🎬 **Campo laboral:** Trabaja en productoras, distribuidoras, plataformas como Netflix o HBO, agencias publicitarias o desarrolla tus propios proyectos cinematográficos, desde la idea hasta la pantalla grande.\n\n\
+🌎 **Proyección internacional:** Accede a nuestro convenio con la **Universidad de Palermo (Argentina)** para obtener tu título de Licenciado/a, y participa en experiencias globales como **clases espejo, masterclasses internacionales, concursos, viajes y cursos de verano o invierno**.\n\n\
+💡 En Toulouse te formamos como un líder creativo con visión global, preparado para innovar, inspirar y triunfar en la industria del cine."
+            },
+
+            internacionalidad: {
+                texto: "🌎 **Una carrera con visión global.**\n\n\
+En Toulouse Lautrec, tu formación en **Cinematografía** trasciende fronteras gracias a nuestros convenios internacionales que te conectan con universidades y profesionales del mundo.\n\n\
+🎓 **Continuidad Académica:** Obtén el título de **Licenciado/a en Diseño o Negocios de Comunicación y Diseño** en la **Universidad de Palermo (Argentina)**, cursando programas de complementación curricular.\n\n\
+✈️ **Experiencias globales:** Vive clases espejo, masterclasses con líderes creativos internacionales, concursos, viajes, alianzas académicas y programas intensivos como **Summer & Winter Courses**, diseñados para potenciar tu talento y visión internacional.\n\n\
+🌍 **Red internacional TLS:**\n\
+🇦🇷 Argentina – Universidad de Palermo (UP): Licenciatura y Masterclass.\n\
+🇺🇸 Estados Unidos – New York Film Academy (NYFA): Masterclass y Especialización.\n\
+🇨🇦 Canadá – Vancouver Film School (VFS): Masterclass y Especialización.\n\
+🇨🇴 Colombia – Areandina y UTadeo: Clases Espejo y Masterclasses.\n\
+🇨🇱 Chile – UDLA: Clases Espejo y Masterclasses.\n\n\
+🎬 En Toulouse, te conectas con el mundo del cine, amplías tu red profesional y llevas tu creatividad a escenarios internacionales."
+            },
+
+            comunidad: {
+                texto: "🎥 **Estudiantes y egresados que inspiran.**\n\n\
+En Toulouse Lautrec formamos cineastas que dejan huella desde el aula hasta la pantalla grande. Nuestros egresados destacan en el cine, la televisión y las producciones internacionales, combinando creatividad, técnica y propósito para vivir de lo que aman.\n\n\
+🌟 **Aarón Aroni:** Camarógrafo profesional que ha trabajado en producciones como *Papá en apuros*, *Pituca sin Lucas* y la película *Un Matrimonio Inesperado*, consolidando su carrera en el cine y la televisión nacional.\n\n\
+🎬 **Leandro Silva:** Alumno que ha participado como asistente de cámara y producción en largometrajes como *Un Matrimonio Inesperado*, *Mistura* y *Pesadilla Interminable*, además de colaborar con *Frecuencia Latina* y *Takana Producciones*.\n\n\
+🎞️ **Micaela Karina Luna Muñoz:** Integrante del equipo técnico de la película *CENARTE* de Gmax Pro Studio S.A.C., destacando por su talento y compromiso con la industria audiovisual.\n\n\
+🚀 En TLS, nuestros estudiantes no esperan a egresar para brillar: comienzan a construir su futuro desde hoy."
+            },
+
+            grado: {
+                texto: "🎓 **RUTA DE GRADOS Y TÍTULOS**\n\n\
+En Toulouse Lautrec te ofrecemos dos caminos para seguir creciendo profesionalmente y alcanzar tu licenciatura oficial.\n\n\
+🟢 **Ruta 1:**\n\
+1️⃣ Culmina tu carrera técnica (3 años).\n\
+2️⃣ Continúa con la **Segunda Carrera (4 años)**.\n\
+3️⃣ Completa el programa **Creative Lab** y obtén el **Grado de Bachiller**.\n\
+4️⃣ Desarrolla tu **Tesis Creativa** y alcanza el **Título de Licenciado**.\n\n\
+✅ **Resultado:** Grado de Bachiller SUNEDU + Título Profesional (Licenciatura).\n\n\
+🔵 **Ruta 2:**\n\
+1️⃣ Finaliza tu carrera técnica (3 años).\n\
+2️⃣ Accede directamente al **Creative Lab**.\n\n\
+✅ **Resultado:** Título Profesional Técnico (MINEDU).\n\n\
+Tu talento merece seguir creciendo. Elige tu ruta y lleva tu creatividad al siguiente nivel."
+            },
+
+            exito: {
+                texto: "falta🎬 VIDEOS DESTACADOS\n\nExplora el talento, la creatividad y las experiencias que hacen única a la carrera de Comunicación Audiovisual Multimedia. Sumérgete en nuestros contenidos audiovisuales y descubre cómo nuestros estudiantes y egresados transforman ideas en grandes producciones.",
+                links: [
+                    {
+                        nombre: "🎥 Sebastián León Prado 'Rabbit'",
+                        url: "https://www.youtube.com/watch?v=uHI57krRkY8&t=1s"
+                    },
+                    {
+                        nombre: "🎬 Ana Torres Gigante",
+                        url: "https://www.youtube.com/watch?v=gxJRWBE1IfM"
+                    }]
+            },
+
+        };
+        baseDatos.CA = {
+
+    desconoce: {
+        texto: "Con Comunicación Audiovisual aprenderás a crear contenidos para todo tipo de pantallas y plataformas: cortos de ficción y no ficción, documentales, videoclips, contenidos para redes, streaming y programas en vivo.\n\n\
+Serás un profesional técnico capaz de dominar la narrativa, la producción y la postproducción, con criterio artístico y técnico. Desde el primer ciclo trabajarás con equipos reales y en proyectos que te preparan para vivir de lo que amas."
+    },
+
+    diferencia: {
+        texto: "La carrera de Comunicación Audiovisual se diferencia de la competencia porque combina creatividad + técnica + práctica profesional desde el inicio.\n\n\
+• Realizas videoclips para artistas reales en el Taller de Integración Multimedia.\n\
+• Creas tu propio Fashion Film en Dirección de Fotografía.\n\
+• Acceso a equipos de alto nivel (ARRI, Blackmagic, Tricaster) sin costo adicional.\n\
+• Cursos de creatividad e innovación únicos en el mercado.\n\
+• No requiere especialización en transmedia como la carrera de 4 años.\n\
+• No incluye spots 3D (a diferencia de CAM), enfocándose en realización audiovisual pura.\n\n\
+Una formación rápida, práctica y orientada a producción real."
+    },
+
+    practicas: {
+        texto: "Vive experiencias reales que conectan tu talento con la industria.\n\n\
+🎬 **Lima Web Fest:** Primer festival global de contenido digital creado por Toulouse. Más de 20 países, +600 horas de rodaje por ciclo y la vitrina perfecta para mostrar tu trabajo.\n\n\
+🎥 Desde el 1er ciclo crearás contenido real: cortometrajes, documentales, videoclips, streaming y programas con pantalla verde.\n\n\
+🎶 En el Taller de Integración Multimedia producirás videos musicales para artistas reales.\n\n\
+📸 En Dirección de Fotografía crearás tu propio Fashion Film y desarrollarás tu mirada autoral.\n\n\
+Una carrera donde tu portafolio crece con proyectos auténticos, variados y competitivos."
+    },
+
+    prestigio: {
+        texto: "Toulouse Lautrec está entre las **100 instituciones educativas más innovadoras del mundo**, según el ranking WURI 2025, junto a Harvard y MIT. Somos la primera Escuela de Educación Superior de Perú y Latinoamérica en lograr este reconocimiento.\n\n\
+Este prestigio se refleja en nuestra infraestructura, nuestros docentes y en un modelo educativo basado en práctica real, innovación y tecnología audiovisual profesional.\n\n\
+Aquí estudiar es sinónimo de calidad, impacto y proyección laboral."
+    },
+
+    docentes: {
+        texto: "Aprenderás con docentes activos en la industria audiovisual y cinematográfica:\n\n\
+🎬 **Gonzalo Gayoso:** Productor general del proyecto que revivió la voz de Pedro Suárez-Vértiz con IA.\n\n\
+✍️ **Nathaly Vergara Adrianzén:** Ganadora de premios nacionales de largometraje y pilotos de series.\n\n\
+🎧 **Ricardo “Rick” Núñez Maldonado:** Director de sonido con 35 años de experiencia, premiado en Cannes y Ojo de Iberoamérica.\n\n\
+🎥 **José Fernández del Río:** Director premiado internacionalmente y beneficiario de fondos MINCUL e Ibermedia.\n\n\
+🎞️ **Silvana Alarcón:** Multigalardonada en México, Italia y Perú, directora y productora independiente.\n\n\
+🌍 **Carlos Ormeño:** Director con residencias internacionales en San Sebastián y Francia.\n\n\
+Docentes que inspiran porque están en la industria, no solo en el aula."
+    },
+
+    laboratorios: {
+        texto: "Tu aprendizaje ocurre en espacios profesionales de producción audiovisual:\n\n\
+🎨 **Laboratorio de Cintiqs:** Ilustración y animación con tabletas Wacom Cintiq.\n\n\
+💡 **Creative Space:** Laboratorio de innovación con VR, IA, IoT y drones.\n\n\
+🎥 **Estudios de Televisión:** Dos sets profesionales para grabar cortos, documentales y programas.\n\n\
+🎬 **Islas de edición y colorización:** Con DaVinci Resolve, After Effects y Adobe Premiere.\n\n\
+🎤 **Cabinas de audio digital:** Graba, mezcla y diseña sonido profesional.\n\n\
+📹 **Equipos profesionales:** ARRI, Blackmagic, cámaras 4K, Tricaster, micrófonos pro, grabadoras, luces LED.\n\n\
+Un ecosistema audiovisual completo para crear proyectos de nivel profesional."
+    },
+
+    empleabilidad: {
+        texto: "Impulsa tu carrera desde el primer año con certificaciones modulares:\n\n\
+✅ **1.er año – Preproducción Audiovisual:** Asistente de Producción, Asistente de Cámara.\n\
+✅ **2.º año – Producción Audiovisual:** Coordinador de Producción, Asistente de Rodaje.\n\
+✅ **3.er año – Postproducción Multimedia:** Editor Junior, Asistente de Efectos y Color.\n\n\
+🌐 **Campo laboral:** productoras, agencias, TV, streaming, ONGs, cine, publicidad o emprendimiento propio.\n\n\
+🎤 **Toulouse Talks:** Masterclasses con líderes como Dado Galdieri (Bloomberg), Gisela Leyva (SPN USA) y Rubén Ahomed (La República).\n\n\
+📌 **Servicios de empleabilidad:** asesorías personalizadas, ofertas laborales exclusivas, impulso laboral y comité empresarial.\n\n\
+Una carrera para trabajar rápido, con oportunidades reales y un perfil sólido desde el inicio."
+    },
+
+    internacionalidad: {
+        texto: "🌍 Lleva tu talento al mundo con experiencias globales.\n\n\
+🎓 **Continuidad Académica:** Estudia en la **Universidad de Palermo (Argentina)** y obtén el título de Licenciado en Diseño o Negocios de Comunicación y Diseño.\n\n\
+✈️ **Experiencias internacionales:**\n\
+Argentina – Palermo: Masterclass y Licenciatura.\n\
+EE.UU. – New York Film Academy: Masterclass y especializaciones.\n\
+Canadá – Vancouver Film School: Especialización y Summer Course.\n\
+Brasil – Universidade Feevale: Masterclass y Clases espejo.\n\
+España – UAB Barcelona: Masterclass y Clases espejo.\n\
+Colombia – UTadeo y Areandina: Masterclass y Clases espejo.\n\
+México – Universidad Anáhuac: Masterclass y Clases espejo.\n\n\
+Una red global que potencia tu talento y te conecta con la industria."
+    },
+
+    comunidad: {
+        texto: "Nuestra comunidad audiovisual está formada por estudiantes y egresados que ya trabajan en la industria mientras estudian.\n\n\
+🎥 **Aarón Aroni:** Camarógrafo en *Papá en apuros*, *Pituca sin Lucas* y *Un Matrimonio Inesperado*.\n\n\
+🎬 **Leandro Silva:** Alumno que ha trabajado en *Mistura*, *Un Matrimonio Inesperado* y *Pesadilla Interminable*, además de colaborar en Frecuencia Latina.\n\n\
+🎞️ **Micaela Karina Luna:** Parte del equipo técnico de la película *CENARTE* (Gmax Pro Studio).\n\n\
+Estudiantes que ya producen, ya trabajan y ya destacan."
+    },
+
+    grado: {
+        texto: "🎓 RUTA DE GRADOS Y TÍTULOS\n\n\
+🟢 **Ruta 1 – Segunda Carrera:**\n\
+1️⃣ Termina tu carrera técnica (3 años).\n\
+2️⃣ Continúa la **Segunda Carrera (4 años)**.\n\
+3️⃣ Completa el **Creative Lab** y obtén el **Bachiller SUNEDU**.\n\
+4️⃣ Desarrolla tu **Tesis Creativa** y logra tu **Título de Licenciado**.\n\n\
+🔵 **Ruta 2 – Solo Creative Lab:**\n\
+1️⃣ Termina tu carrera técnica (3 años).\n\
+2️⃣ Ingresa directo a **Creative Lab**.\n\n\
+Resultado: **Título Profesional Técnico (MINEDU)**.\n\n\
+Elige tu ruta y sigue creciendo académicamente."
+    },
+
+    exito: {
+        texto: "🎬 HISTORIAS DE ÉXITO\n\n\
+Conoce a estudiantes y egresados que ya están dejando huella en la industria audiovisual. Sus proyectos, trabajos y colaboraciones muestran cómo el talento TLS trasciende del aula al mundo profesional.\n\n\
+Pronto añadiremos aquí videos oficiales de la carrera para reforzar tu comunicación comercial.",
+        links: []
+    }
+
+};
+
+baseDatos.FID = {
+
+    desconoce: {
+        texto:
+"En Fotografía e Imagen Digital aprenderás a dominar la técnica, la narrativa visual y el análisis de la imagen para crear fotografías profesionales capaces de competir en concursos nacionales e internacionales.\n\n\
+Desde el inicio trabajarás en proyectos reales, construirás un portafolio sólido y desarrollarás propuestas visuales con identidad, propósito y alto nivel técnico."
+    },
+
+    diferencia: {
+        texto:
+"La carrera de FID se diferencia de la competencia porque combina **formación técnica + formación artística + práctica profesional constante**, permitiéndote desarrollar un estilo propio sin desconectarte del mercado.\n\n\
+• Proyectos reales con marcas, ONGs y clientes.\n\
+• Exposición profesional *Tejidos Visuales* al terminar la carrera.\n\
+• Experiencias únicas como construir tu propia cámara estenopeica (Pinhole).\n\
+• Acceso a cámaras de cine profesional (ARRI, Blackmagic, Red Dragon) y equipos de fotografía de nivel internacional.\n\
+• Malla con todos los estilos fotográficos: documental, moda, producto, autorretrato, publicitaria, editorial.\n\
+• Portafolio final competitivo para ganar concursos y trabajar de inmediato."
+    },
+
+    practicas: {
+        texto:
+"Tu formación se basa en crear, producir y exponer.\n\n\
+📸 **Proyectos reales destacados:**\n\
+• *Shipibo-Konibo – Retratos de mi sangre:* obra premiada mundialmente (Premio Luces) del egresado David Díaz.\n\
+• *Atrévete Emprende:* campaña fotográfica para emprendimientos de mujeres sobrevivientes de cáncer.\n\
+• *Tercer Ojo:* producción publicitaria para una marca de bienestar y espiritualidad.\n\
+• *La Cholísima:* sesiones profesionales de food styling y fotografía gastronómica.\n\n\
+🎞 **Experiencias clave:**\n\
+• *Tejidos Visuales:* exposición profesional abierta al público al terminar la carrera.\n\
+• *Pinhole en la Escuela:* construyes tu propia cámara estenopeica y fotografías desde la esencia.\n\n\
+Una carrera centrada al 100% en la práctica creativa y la producción fotográfica real."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está entre las **100 instituciones educativas más innovadoras del mundo (WURI 2025)** junto a Harvard y MIT.\n\n\
+Este reconocimiento internacional valida la calidad de nuestra formación, la innovación en nuestros modelos de aprendizaje y el impacto real de nuestros estudiantes y egresados."
+    },
+
+    docentes: {
+        texto:
+"Aprenderás con fotógrafos y especialistas reconocidos internacionalmente:\n\n\
+📸 **Alexander Caballero Díaz:** Ganador del *Prix Levallois* (Francia) y finalista de Fotofilmic (Canadá).\n\n\
+📰 **José Vidal:** Presidente de la AFPP, premiado por ONU REDHUM y referente en fotoperiodismo y DD.HH.\n\n\
+🎞 **Natalia Ulloa:** Especialista en conservación fotográfica; becaria internacional en Uruguay.\n\n\
+Docentes activos en exposiciones, proyectos culturales, fotografía documental, editorial y publicitaria."
+    },
+
+    laboratorios: {
+        texto:
+"Aprenderás y producirás en espacios profesionales:\n\n\
+🎨 **Laboratorio de Cintiqs:** edición, ilustración, retoque y animación digital con Wacom Cintiq.\n\n\
+💡 **Creative Space:** laboratorio tecnológico con VR, IA, drones, IoT y herramientas de innovación.\n\n\
+🎬 **Islas de edición y colorización:** DaVinci Resolve, After Effects y software profesional.\n\n\
+📷 **Equipos profesionales:**\n\
+• ARRI, Blackmagic 6K, Red Dragon (aprobada por Netflix).\n\
+• Panasonic EVA ONE, Canon y Nikon profesionales.\n\
+• Lentes Carl Zeiss, kits Profoto, Manfrotto, Røde.\n\n\
+Infraestructura y equipos del nivel que usa la industria real."
+    },
+
+    empleabilidad: {
+        texto:
+"Impulsa tu carrera con certificaciones modulares que te permiten trabajar antes de egresar:\n\n\
+📌 **1.er año – Preproducción y Técnica de la Imagen**\n\
+📌 **2.º año – Realización Fotográfica**\n\
+📌 **3.er año – Postproducción y Exposición Fotográfica**\n\n\
+🌐 **Campo laboral:**\n\
+Estudios fotográficos, agencias de publicidad, moda, productoras, medios digitales, ONG, empresas privadas y públicas, marcas, emprendimiento propio.\n\n\
+🎤 **Servicios de empleabilidad:** asesorías 1:1, ofertas exclusivas, impulso laboral y comité empresarial.\n\n\
+Una carrera diseñada para que trabajes rápido con un portafolio competitivo."
+    },
+
+    internacionalidad: {
+        texto:
+"Expande tu talento con experiencias globales.\n\n\
+🎓 **Continuidad Académica:** estudia en la **Universidad de Palermo (Argentina)** y obtén título de Licenciado en Diseño o Negocios de Comunicación y Diseño.\n\n\
+✈️ **Experiencias internacionales:**\n\
+Argentina – Universidad de Palermo: Licenciatura.\n\
+Colombia – UTadeo: Masterclass y Máster.\n\
+Chile – UDLA: Masterclass, Clases Espejo.\n\
+Estados Unidos – New York Film Academy: Masterclass y Máster.\n\n\
+Además: clases espejo, concursos internacionales, viajes académicos, webinars y alianzas globales."
+    },
+
+    comunidad: {
+        texto:
+"Nuestros estudiantes y egresados ya destacan en fotografía artística, documental, editorial y social.\n\n\
+📸 **David Díaz Gonzales:** Egresado reconocido internacionalmente por su obra Shipibo-Konibo. Premio Luces, exposiciones en España, Hungría, Cuba y República Dominicana.\n\n\
+📷 **Darleen Saenz Parco:** Fundadora de su propio estudio en Pampas Tayacaja, referente visual en su región.\n\n\
+Una comunidad creativa que transforma la realidad a través de la fotografía."
+    },
+
+    grado: {
+        texto:
+"🎓 RUTA DE GRADOS Y TÍTULOS\n\n\
+🟢 **Ruta 1 – Segunda Carrera:**\n\
+1️⃣ Termina tu carrera técnica (3 años).\n\
+2️⃣ Continúa la **Segunda Carrera (4 años)**.\n\
+3️⃣ Completa el **Creative Lab** y obtén el **Bachiller SUNEDU**.\n\
+4️⃣ Desarrolla tu **Tesis Creativa** y logra tu **Título de Licenciado**.\n\n\
+🔵 **Ruta 2 – Solo Creative Lab:**\n\
+1️⃣ Termina tu carrera técnica (3 años).\n\
+2️⃣ Ingresa directo al **Creative Lab**.\n\n\
+Resultado: **Título Profesional Técnico (MINEDU)**.\n\n\
+Elige la ruta que mejor se alinee con tus metas."
+    },
+
+    exito: {
+        texto:
+"📸 HISTORIAS DE ÉXITO\n\n\
+Conoce los proyectos y fotógrafos que representan a FID en exposiciones, concursos y publicaciones.\n\
+Se agregarán aquí videos oficiales de la carrera para reforzar tu venta.",
+        links: []
+    }
+
+};
+
+baseDatos.FYDI = {
+
+    desconoce: {
+        texto:
+"En Fotografía y Dirección de la Imagen te formas como un profesional visual completo: dominas fotografía, video, narrativa, dirección de arte y producción audiovisual desde el primer ciclo. \
+Aprendes con cámaras aprobadas por Netflix, laboratorios especializados y proyectos reales que te preparan para liderar propuestas visuales en cualquier formato."
+    },
+
+    diferencia: {
+        texto:
+"La carrera FYDI es la más completa del rubro porque combina **fotografía + dirección de arte + producción audiovisual + liderazgo creativo** en un solo programa de nivel profesional (bachiller universitario).\n\n\
+Principales diferenciales:\n\
+• Dominas fotografía y video con cámaras ARRI, Blackmagic 6K y Red Dragon.\n\
+• Formación conceptual avanzada: semiótica, narrativa visual, análisis de imagen.\n\
+• Gestión real: costos, presupuestos, dirección de proyectos visuales, curaduría.\n\
+• Exposición profesional al egresar (*Tejidos Visuales*), única en el país.\n\
+• Más cursos de creatividad e innovación que la competencia.\n\
+• Portafolio multiformato (foto + video + dirección de arte + editorial)."
+    },
+
+    practicas: {
+        texto:
+"Tu formación se basa en crear desde el primer ciclo. Los proyectos de FYDI ya ganan premios y viajan por el mundo.\n\n\
+📌 **Proyectos reales destacados:**\n\
+• *Shipibo-Konibo – Retratos de mi sangre:* exposición premiada (Premio Luces), presentada en España, Hungría, Cuba y RD.\n\
+• *Atrévete Emprende:* campaña para mujeres sobrevivientes de cáncer.\n\
+• *Tercer Ojo:* producción publicitaria para marca espiritual.\n\
+• *La Cholísima:* fotografía gastronómica profesional para catálogo digital.\n\n\
+🎞 **Experiencias únicas:**\n\
+• *Tejidos Visuales:* exposición profesional final abierta al público.\n\
+• *Pinhole en la Escuela:* construyes tu propia cámara estenopeica.\n\n\
+FYDI te entrena para crear desde lo técnico, conceptual y emocional."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse está entre las **100 instituciones más innovadoras del mundo (WURI 2025)** junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en ingresar al ranking.\n\n\
+Estudiar FYDI es formarte en un modelo educativo reconocido mundialmente por innovación y resultados."
+    },
+
+    docentes: {
+        texto:
+"Aprenderás con referentes internacionales y nacionales de la fotografía documental, editorial y artística:\n\n\
+📸 **Alexander Caballero Díaz:** Ganador del Prix Levallois (Francia) y finalista Fotofilmic (Canadá).\n\
+📰 **José Vidal:** Presidente de la AFPP, premiado por ONU REDHUM, referente en DD.HH.\n\
+🎞 **Natalia Ulloa:** Especialista en conservación fotográfica, becaria internacional en Uruguay.\n\n\
+Un equipo docente con trayectoria real, publicaciones, premios y presencia internacional."
+    },
+
+    laboratorios: {
+        texto:
+"Acceso a infraestructura profesional desde el primer ciclo:\n\n\
+🎨 **Laboratorio de Cintiqs:** edición, ilustración y retoque con Wacom Cintiq.\n\
+💡 **Creative Space:** laboratorio de VR, IA, drones, IoT.\n\
+🎬 **Islas de edición y colorización:** DaVinci Resolve, After Effects.\n\n\
+📷 **Equipamiento profesional:**\n\
+• ARRI, Blackmagic PRO 6K y Red Dragon (aprobada por Netflix).\n\
+• Panasonic EVA ONE, Canon, Nikon.\n\
+• Lentes Carl Zeiss, Profoto, Micropro, Manfrotto.\n\n\
+Infraestructura de nivel industria para producción fotográfica y audiovisual."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares que fortalecen tu perfil año a año:\n\n\
+1️⃣ **Preproducción y Técnica de la Imagen**\n\
+2️⃣ **Realización Fotográfica**\n\
+3️⃣ **Postproducción y Exposición Fotográfica**\n\
+4️⃣ **Dirección de Proyectos Visuales**\n\n\
+✔︎ Más de 12 cursos exclusivos en Liderazgo e Innovación.\n\
+✔︎ Formación integral para trabajar en agencias, moda, publicidad, gastronomía, medios digitales, fotografía de eventos, estudio propio o proyectos artísticos.\n\n\
+🎤 Incluye: asesorías 1:1, ofertas exclusivas, impulso laboral y aliento empresarial."
+    },
+
+    internacionalidad: {
+        texto:
+"Expande tu mirada visual con experiencias globales.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo (Argentina) → Licenciatura.\n\n\
+✈️ **Experiencias internacionales por país:**\n\
+Argentina – UPALERMO: Licenciatura.\n\
+Colombia – UTadeo: Masterclass y Máster.\n\
+Chile – UDLA: Masterclass y Clases Espejo.\n\
+Estados Unidos – New York Film Academy: Masterclass y Máster.\n\n\
+Además: concursos internacionales, viajes académicos, webinars globales, proyectos con instituciones extranjeras."
+    },
+
+    comunidad: {
+        texto:
+"La comunidad FYDI incluye artistas, fotógrafos y realizadores visuales que ya destacan en medios internacionales.\n\n\
+📸 **David Díaz Gonzales:** Fotógrafo Shipibo-Konibo reconocido mundialmente, Premio Luces.\n\
+📷 **Darleen Saenz Parco:** Fundadora de su estudio en Pampas Tayacaja, referente en su región.\n\n\
+Una comunidad que crea, expone, viaja y transforma."
+    },
+
+    grado: {
+        texto:
+"🎓 RUTA DE GRADOS Y TÍTULOS – FYDI (Carrera profesional de 4 años)\n\n\
+1️⃣ Finaliza tu carrera profesional (4 años).\n\
+2️⃣ Ingresa al **Creative Lab** y obtén el **Bachiller SUNEDU**.\n\
+3️⃣ Desarrolla tu **Tesis Creativa** para obtener tu **Título de Licenciado**.\n\n\
+➡️ **Resultado:** Bachiller + Licenciatura (equivalente universitario)."
+    },
+
+    exito: {
+        texto:
+"Videos, exposiciones y casos destacados se agregarán aquí para reforzar el cierre de venta.",
+        links: []
+    }
+
+};
+
+baseDatos.PMD = {
+
+    desconoce: {
+        texto:
+"En Publicidad y Marketing Digital te conviertes en un estratega capaz de crear campañas creativas, medibles y de alto impacto. \
+Dominas IA, automatización, tendencias globales, analítica y contenido multiplataforma; trabajas con marcas reales y obtienes certificaciones con Google, HubSpot y Meta que impulsan tu empleabilidad."
+    },
+
+    diferencia: {
+        texto:
+"PMD es la carrera más completa del sector porque combina **creatividad + estrategia + data + tecnología + IA aplicada** desde el primer ciclo.\n\n\
+Principales diferenciales:\n\
+• Dominas Big Data, Metaverso, NFTs, Programática y Automatización.\n\
+• Obtienes certificaciones Google Ads, Analytics, HubSpot y Business Suite.\n\
+• Trabajas con marcas reales: Bata, Cines Star, Converse, Casa Ronald McDonald.\n\
+• Guiado por docentes premiados en Cannes Lions, Effie, CLIO y El Ojo de Iberoamérica.\n\
+• Participas en concursos top: Effie College, Potenciando Creativas (Publicis Groupe).\n\
+• Malla con cursos únicos: Tecnologías Publicitarias Digitales, Marketing Intelligence, Programática & RTB.\n\
+• Portafolio real con campañas digitales, estrategias multicanal y piezas creativas."
+    },
+
+    practicas: {
+        texto:
+"Aprendes haciendo desde el primer ciclo con proyectos reales que fortalecen tu portafolio y tu visión estratégica.\n\n\
+📌 **Competencias y logros destacados:**\n\
+• Effie College: finalistas con proyecto VR para Kusimayo.\n\
+• Potenciando Creativas – Publicis Groupe: alumnas ganadoras con pasantía internacional.\n\n\
+📌 **Proyectos con marcas reales:**\n\
+• Casa Ronald McDonald – campaña integral con impacto social.\n\
+• Cines Star – campaña digital para industria de entretenimiento.\n\
+• Converse – producción fotográfica y digital para marca icónica.\n\
+• Tercer Ojo – campaña creativa para productos espirituales.\n\
+• Bata – estrategia comercial y de posicionamiento.\n\
+• Programa Mujer Emprende – capacitación a mujeres sobrevivientes de cáncer.\n\
+• Fundación Peruana de Cáncer y Banco de Alimentos – campañas de impacto social.\n\n\
+PMD te entrena para crear campañas creativas, efectivas y orientadas a resultados."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está entre las **100 instituciones educativas más innovadoras del mundo (WURI 2025)** junto a Harvard y MIT. \
+Primera EESST del Perú y Latinoamérica en lograrlo.\n\n\
+Estudiar PMD es apostar por un modelo educativo reconocido globalmente por innovación, impacto y calidad."
+    },
+
+    docentes: {
+        texto:
+"Estarás guiado por líderes de agencias top y marcas internacionales con premios en los festivales más importantes del mundo:\n\n\
+🏆 **Duilio Molinari (TBWA):** León de Bronce en Cannes 2023.\n\
+📣 **Paola Brescia:** Premios AHAA y Effie.\n\
+🎨 **Daniel Morales:** Cannes Direct; trayectoria en Ogilvy y Saatchi.\n\
+🌐 **Diego Fernández:** Director de Comunicación en Lima Airport Partners, premiado en El Ojo y Webby.\n\
+✨ **Andrea Lozano:** Creativa en Havas; ganadora en CLIO, Ojo, One Show, Effie.\n\
+🎥 **Renzo Chumpen:** Gran Premio El Ojo; experiencia en DDB, Saatchi y TBWA.\n\
+📊 **Natalia Elias:** Brand Director en Fahrenheit DDB; Premio Ideas 2024.\n\n\
+Docentes que viven la industria y te enseñan con casos reales."
+    },
+
+    laboratorios: {
+        texto:
+"Acceso a ecosistema tecnológico profesional para crear campañas digitales de última generación.\n\n\
+💻 **Labs especializados:**\n\
+• Laboratorios MACs para producción publicitaria.\n\
+• Creative Space: VR, IA, IoT, prototipado e innovación.\n\n\
+🔧 **Plataformas y herramientas digitales:**\n\
+• Google Ads, Analytics, Tag Manager.\n\
+• Meta Business Suite.\n\
+• ChatGPT, Copy.ai, Jasper.\n\
+• Power BI, Google Analytics, Big Data.\n\
+• Figma, Adobe XD, Framer (UX/UI).\n\
+• Mailchimp, HubSpot (automatización).\n\
+• Canva, Photoshop (diseño visual).\n\n\
+Infraestructura diseñada para trabajar como en una agencia real."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares que te permiten trabajar incluso antes de terminar la carrera:\n\n\
+1️⃣ **Redacción Publicitaria** → Redactor, Gestor de Contenidos.\n\
+2️⃣ **Estrategias Digitales** → Especialista en Marketing Digital, Planner.\n\
+3️⃣ **Gestión de Campañas** → Ejecutivo de Cuentas, Planner de Medios.\n\
+4️⃣ **Dirección de Marketing Digital** → Gerente o Estratega Digital.\n\n\
+🔥 Certificaciones TOP:\n\
+• +800 en Google Ads/Analytics\n\
+• +700 en Storytelling, UX, Branding (Fundación Telefónica)\n\
+• +400 en Inbound y Content Marketing (HubSpot)\n\n\
+🌐 **Campo laboral:**\n\
+Agencias ATL/BTL/Digital, centrales de medios, departamentos de marketing, medios digitales, consultoría y emprendimiento.\n\n\
+Incluye asesorías personalizadas, ofertas exclusivas, impulso laboral y comité empresarial."
+    },
+
+    internacionalidad: {
+        texto:
+"Con PMD amplías tu enfoque global con experiencias académicas internacionales.\n\n\
+🎓 **Continuidad académica:** Universidad de Palermo (Argentina) → Licenciatura.\n\n\
+✈️ **Experiencias internacionales por país:**\n\
+Argentina – UP: Licenciatura.\n\
+España / Italia – IED: Masterclass, Máster, Summer Courses.\n\
+Colombia – UTadeo / Areandina: Masterclass y Clases Espejo.\n\n\
+Además: concursos globales, eventos internacionales, webinars con líderes creativos, alianzas académicas y proyectos colaborativos."
+    },
+
+    comunidad: {
+        texto:
+"La comunidad PMD está formada por creativos estratégicos que ya lideran marcas globales.\n\n\
+✨ **Andrés Liñán:** Marketing en ASUS Sudamérica.\n\
+✨ **Oriana Vásquez:** Paid Search Executive en Havas USA (Shell).\n\
+✨ **Jorge Mendoza:** Ganador IAB Mixx 2024 con OMD/TBWA.\n\
+✨ **Giancarlo Chu:** Creativo en Havas Group Perú.\n\
+✨ **Ítalo Valdettaro:** Redactor en McCann Lima.\n\
+✨ **Andrea Arana:** Analista de Marca en Culqi.\n\n\
+Una comunidad que innova, compite, gana y transforma la industria."
+    },
+
+    grado: {
+        texto:
+"🎓 RUTA DE GRADOS Y TÍTULOS – PMD (Carrera profesional de 4 años)\n\n\
+1️⃣ Finaliza tu carrera profesional (4 años).\n\
+2️⃣ Ingresa al **Creative Lab** y obtén el **Bachiller SUNEDU**.\n\
+3️⃣ Desarrolla tu **Tesis Creativa** para obtener tu **Título de Licenciado**.\n\n\
+➡️ **Resultado:** Bachiller + Licenciatura (equivalente universitario)."
+    },
+
+    exito: {
+        texto:
+"Videos, casos destacados y testimonios se incorporarán para reforzar el cierre de venta.",
+        links: []
+    }
+
+};
+
+baseDatos.PUBMD = {
+
+    desconoce: {
+        texto:
+"En Publicidad y Medios Digitales te sumerges en el funcionamiento real de una agencia. \
+Aprendes a crear campañas digitales para YouTube, Facebook, Instagram y TikTok, dominas estrategias de contenido, planificación de medios y producción publicitaria, y trabajas con herramientas digitales clave para destacar en el mundo de la publicidad online."
+    },
+
+    diferencia: {
+        texto:
+"PUBMD es la carrera técnica más especializada en **medios digitales + creatividad + estrategia publicitaria**.\n\n\
+Principales diferenciales:\n\
+• Formación 100% enfocada en plataformas digitales: YouTube, Facebook, Instagram, TikTok.\n\
+• Aprendizaje por departamentos reales: Contenidos, Estrategia, Planificación de Medios y Producción Publicitaria.\n\
+• Ganadores en concursos top: Effie College y Potenciando Creativas.\n\
+• Uso intensivo de IA (ChatGPT, Jasper, Copy.ai) desde los primeros ciclos.\n\
+• Contacto con agencias reconocidas para pasantías.\n\
+• Se diferencia de la versión profesional (4 años) porque no incluye Gestión de Marketing ni análisis profundo de mercado, ideal para quienes quieren entrar rápido al sector publicitario digital."
+    },
+
+    practicas: {
+        texto:
+"Desde el primer ciclo trabajas como en una agencia real, creando campañas integrales, piezas digitales y contenidos estratégicos.\n\n\
+📌 **Competencias destacadas:**\n\
+• Finalistas Effie College 2022 con propuesta en realidad virtual para Kusimayo.\n\
+• Ganadoras de Potenciando Creativas (Publicis Groupe) con pasantías internacionales.\n\n\
+📌 **Experiencia práctica en departamentos clave:**\n\
+• **Contenidos:** guiones, piezas digitales, storytelling.\n\
+• **Estrategia Digital:** rutas creativas y segmentación.\n\
+• **Planificación de Medios:** diseño de mix ATL, BTL y digital.\n\
+• **Producción Publicitaria:** creación y postproducción de spots.\n\n\
+PUBMD te entrena para diseñar, ejecutar y producir campañas reales desde tu primer proyecto."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec pertenece al **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en lograrlo.\n\n\
+PUBMD forma parte de este modelo educativo reconocido internacionalmente por creatividad e innovación."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con creativos, estrategas y líderes de agencias con premios en los festivales más importantes del mundo:\n\n\
+🏆 **Duilio Molinari (TBWA):** León de Bronce Cannes 2023.\n\
+📣 **Paola Brescia:** Premios AHAA y Effie.\n\
+🎨 **Daniel Morales:** Premiado en Cannes; experiencia en Ogilvy y Saatchi.\n\
+🌐 **Diego Fernández:** Reconocido en El Ojo, Effie y Webby Awards.\n\
+✨ **Andrea Lozano:** Premiada en CLIO, Ojo, One Show y Effie.\n\
+🎥 **Renzo Chumpen:** Gran Premio El Ojo de Iberoamérica.\n\
+📊 **Natalia Elias:** Premio Ideas 2024, Brand Director en DDB.\n\n\
+Docentes que trabajan con marcas globales y te enseñan desde la práctica real."
+    },
+
+    laboratorios: {
+        texto:
+"Infraestructura real de agencia para que trabajes campañas digitales como un profesional.\n\n\
+💻 **Laboratorios especializados:**\n\
+• Laboratorios MAC para diseño y producción.\n\
+• Creative Space: IA, VR, prototipado e innovación multimedia.\n\n\
+🔧 **Plataformas y herramientas digitales:**\n\
+• Google Ads, Meta Business Suite.\n\
+• Canva, Photoshop.\n\
+• Power BI, Google Analytics.\n\
+• Figma, Adobe XD, Framer.\n\
+• Mailchimp, HubSpot.\n\
+• IA aplicada: ChatGPT, Jasper, Copy.ai.\n\
+• Big Data y segmentación con DMP y RTB.\n\n\
+Todo lo que necesitas para crear campañas digitales de alto impacto."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones anuales que te permiten trabajar antes de terminar la carrera:\n\n\
+1️⃣ **Redacción Publicitaria** → Redactor, Community Manager, Content Manager.\n\
+2️⃣ **Estrategias Digitales** → Estratega Digital, Especialista en Marketing Digital.\n\
+3️⃣ **Gestión de Campañas** → Ejecutivo de Cuentas, Planner de Medios.\n\n\
+🌐 **Campo laboral:**\n\
+• Agencias ATL, BTL y Digital.\n\
+• Centrales y agencias de medios.\n\
+• Departamentos de marketing.\n\
+• Agencias In-House.\n\
+• Medios exteriores.\n\
+• Emprendimiento de agencia digital propia.\n\n\
+Incluye asesorías personalizadas, ofertas exclusivas, comité empresarial e impulso laboral."
+    },
+
+    internacionalidad: {
+        texto:
+"Amplía tu visión creativa con experiencias globales en instituciones líderes.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo (Argentina).\n\n\
+✈️ **Experiencias internacionales por país:**\n\
+Argentina – UP: Masterclass y Licenciatura.\n\
+España – IED: Masterclass, Especialización y Summer Courses.\n\
+Italia – IED: Máster.\n\
+España – UAB: Masterclass y Clases espejo.\n\
+Colombia – UTadeo & Areandina: Masterclass y Clases espejo.\n\
+Ecuador – PUCE: Masterclass y Clases espejo.\n\
+México – Universidad Anáhuac: Masterclass y Clases espejo.\n\n\
+Además: webinars globales, concursos, convenios y proyectos colaborativos."
+    },
+
+    comunidad: {
+        texto:
+"La carrera aún no cuenta con un bloque formal de casos de egresados destacados, pero se puede integrar próximamente.",
+    },
+
+    grado: {
+        texto:
+"🎓 RUTA DE GRADOS Y TÍTULOS – PUBMD (Carrera técnica de 3 años)\n\n\
+🟢 **Ruta 1:**\n\
+1️⃣ Finaliza tu carrera técnica (3 años) → obtienes **Título Profesional Técnico (MINEDU)**.\n\
+2️⃣ Ingresas a la **Segunda Carrera (4 años)**.\n\
+3️⃣ Cursas el **Creative Lab** → obtienes el **Bachiller SUNEDU**.\n\
+4️⃣ Desarrollas tu **Tesis Creativa** → obtienes **Licenciatura**.\n\n\
+➡️ Resultado: **Bachiller SUNEDU + Licenciado**.\n\n\
+🔵 **Ruta 2:**\n\
+1️⃣ Finaliza la carrera técnica (3 años).\n\
+2️⃣ Accede directamente al **Creative Lab** (solo especialización).\n\n\
+➡️ Resultado: **Título Profesional Técnico (MINEDU)**."
+    },
+
+    exito: {
+        texto:
+"Próximamente se agregarán videos, campañas premiadas y testimonios que refuercen la propuesta de valor.",
+        links: []
+    }
+
+};
+
+baseDatos.AI = {
+
+    desconoce: {
+        texto:
+"En Arquitectura de Interiores aprenderás a diseñar y transformar espacios funcionales, estéticos y sostenibles. \
+Dominas desde la representación del espacio hasta la gestión de proyectos de alta tecnología, aplicando iluminación, domótica, ergonomía y diseño comercial con enfoque profesional desde el primer ciclo."
+    },
+
+    diferencia: {
+        texto:
+"AI es la carrera más completa en **diseño de interiores + tecnología + sostenibilidad + experiencia internacional**.\n\n\
+Principales diferenciales:\n\
+• Grado adicional en NABA (Milán), una de las mejores escuelas de diseño del mundo.\n\
+• Posibilidad de ganar beca para curso de verano en el IED – España (evento SILLAS).\n\
+• Certificación internacional en sostenibilidad (IFC EDGE simulada).\n\
+• Especialización en Retail Design avalada por la Asociación Latinoamericana de Visual Merchandising.\n\
+• Participación en eventos top del sector: EXPODECO y Concurso Arauco.\n\
+• Formación práctica con proyectos que simulan estudios reales de arquitectura.\n\
+• Uso de tecnologías avanzadas: domótica, mapping, BIM, Revit, 3ds Max.\n\
+• Más cursos de creatividad e innovación que otras instituciones del rubro."
+    },
+
+    practicas: {
+        texto:
+"Desde el inicio diseñas espacios reales, aprendes a modelar en 3D, aplicas sostenibilidad y trabajas con procesos del mundo profesional.\n\n\
+📌 **Concursos destacados:**\n\
+• EXPODECO – Proyectos exhibidos y reconocidos por el sector.\n\
+• Concurso de Mobiliario Arauco – 7 ediciones con piezas fabricadas y premiadas.\n\n\
+📌 **Experiencias formativas clave:**\n\
+• Talleres de fabricación de mobiliario.\n\
+• Capacitación técnica en melamina (con Arauco).\n\
+• Proyectos integrales de vivienda, retail y espacios comerciales.\n\
+• Aplicación de iluminación, domótica y mapping en ambientes interactivos.\n\n\
+AI te prepara para diseñar espacios funcionales, sostenibles y altamente estéticos, listos para portafolio profesional."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec es parte del **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en obtener este reconocimiento.\n\n\
+Arquitectura de Interiores forma parte de este modelo educativo líder en creatividad e innovación."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con arquitectos, interioristas y visual merchandisers activos en el mercado y presentes en eventos top como EXPODECO:\n\n\
+🏛 **Bruno Ferreccio:** Gerente de Arkilinea; proyectos nacionales e internacionales.\n\
+🎨 **Andrea Benavides:** Arquitecta destacada en Expodeco 2024.\n\
+🛋 **Claudia Tassara:** Miembro del Comité Consultivo de Expodeco.\n\
+🏗 **César Irigoyen:** Arquitecto y colaborador de Mundo Dossier.\n\
+🛍 **Katherine Navarrete:** Visual Manager en Camila Viali y Sagafalabella.\n\n\
+Docentes con experiencia real en diseño de interiores, retail y arquitectura comercial."
+    },
+
+    laboratorios: {
+        texto:
+"Infraestructura especializada para desarrollar proyectos profesionales desde el primer ciclo.\n\n\
+🏗 **Laboratorios:**\n\
+• Laboratorio de Modelado 3D.\n\
+• Laboratorio de Diseño de Espacios e Iluminación.\n\n\
+🔧 **Software profesional:**\n\
+• AutoCAD (2D), SketchUp, 3ds Max.\n\
+• Revit + BIM para modelado avanzado.\n\
+• BIM 360 para gestión colaborativa de proyectos.\n\n\
+Tecnología que te permite diseñar, modelar y presentar proyectos con estándares de estudio profesional."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones anuales que fortalecen tu perfil desde los primeros ciclos:\n\n\
+1️⃣ **Representación del Espacio** → Asistente de diseño, dibujante 2D.\n\
+2️⃣ **Diseño del Espacio Interior** → Asesor de ventas de acabados y materiales.\n\
+3️⃣ **Proyectos Integrales** → Practicante de visual merchandising, modelador 3D.\n\
+4️⃣ **Gestión de Proyectos y Sostenibilidad** → Diseñador de proyectos residenciales y comerciales.\n\n\
+🌐 **Campo laboral:**\n\
+• Estudios de arquitectura e interiorismo.\n\
+• Retail y visual merchandising.\n\
+• Constructoras e inmobiliarias.\n\
+• Tiendas de mobiliario, materiales y decoración.\n\
+• Consultorías, freelance y emprendimiento propio.\n\n\
+Incluye asesorías personalizadas, ofertas exclusivas y acompañamiento profesional."
+    },
+
+    internacionalidad: {
+        texto:
+"Expande tu formación con experiencias globales en las mejores instituciones del mundo.\n\n\
+🎓 **Grado adicional:** NABA (Milán), con acceso a bolsa de trabajo internacional.\n\
+🎓 **Continuidad Académica:** Universidad de Palermo (Argentina).\n\
+🎨 **Beca SILLAS:** Curso de verano en IED (España).\n\n\
+✈️ **Experiencias internacionales por país:**\n\
+Argentina – UP: Licenciatura.\n\
+España – IED: Masterclass, Máster y Summer Courses.\n\
+Italia – NABA: Masterclass y grado adicional.\n\
+Chile – DUOC UC: Clases espejo y Masterclass.\n\
+Colombia – UTadeo & Areandina: Masterclass y Clases espejo.\n\n\
+Además: webinars globales, concursos, viajes académicos y alianzas internacionales."
+    },
+
+    comunidad: {
+        texto:
+"La comunidad AI destaca en Perú y el extranjero mediante emprendimientos, ilustración y diseño de espacios innovadores.\n\n\
+🌿 **Flavia Macedo (@folkanica):** Artista e ilustradora con 120k seguidores.\n\
+🏡 **Porfirio Castro:** CEO de estudio propio; proyectos para BCP, Ripley y Radisson.\n\
+✨ **Deco Estudio (Paula Vecco y Karla Chávez):** Estudio creativo con proyectos residenciales y comerciales.\n\n\
+Una comunidad que diseña, inspira y transforma espacios globalmente."
+    },
+
+    grado: {
+        texto:
+"🎓 RUTA DE GRADOS Y TÍTULOS – AI (Carrera profesional de 4 años)\n\n\
+1️⃣ Finalizas la carrera profesional (4 años).\n\
+2️⃣ Ingresas al **Creative Lab** → obtienes el **Bachiller SUNEDU**.\n\
+3️⃣ Realizas tu **Tesis Creativa** → obtienes la **Licenciatura**.\n\n\
+➡️ Resultado: **Bachiller SUNEDU + Licenciatura profesional**.\n\
+Ruta oficial para títulos equivalentes al nivel universitario."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán proyectos destacados, piezas de EXPODECO y casos de éxito para reforzar el cierre comercial.",
+        links: []
+    }
+
+};
+
+baseDatos.DI = {
+
+    desconoce: {
+        texto:
+"En Diseño de Interiores aprendes a transformar espacios funcionales y estéticos mediante diseño de jardines, mobiliario, iluminación, visual merchandising y uso de materiales innovadores. \
+Participas en proyectos reales y ferias como EXPODECO, donde expones propuestas que generan impacto social y profesional."
+    },
+
+    diferencia: {
+        texto:
+"DI es la carrera técnica más completa del rubro porque combina **diseño de espacios + mobiliario + visual merchandising + sostenibilidad + participación en ferias profesionales**.\n\n\
+Principales diferenciales:\n\
+• Proyectos reales con enfoque social: cocinas accesibles, habitaciones sensoriales, jardines funcionales.\n\
+• Participación en eventos top: EXPODECO y 7 ediciones del Concurso Arauco.\n\
+• Formación práctica desde el primer ciclo con modelado 3D, iluminación y diseño de mobiliario.\n\
+• Uso de softwares profesionales: AutoCAD, SketchUp, 3ds Max, Revit, BIM360.\n\
+• Experiencia con materiales reales gracias a alianzas con empresas líderes.\n\
+• Ruta académica clara hacia la licenciatura mediante Segunda Carrera (4 años)."
+    },
+
+    practicas: {
+        texto:
+"Desde el inicio simulas el trabajo de un estudio profesional, desarrollando proyectos de vivienda, retail, mobiliario y jardines.\n\n\
+📌 **Proyectos destacados:**\n\
+• EXPODECO: exposición de propuestas innovadoras ante líderes del sector.\n\
+• Concurso Arauco: piezas de mobiliario fabricadas y premiadas (laptops, becas, exhibiciones).\n\n\
+📌 **Experiencia práctica real:**\n\
+• Diseño de mobiliario en melamina con capacitación técnica.\n\
+• Desarrollo de espacios sensoriales y accesibles.\n\
+• Modelado 3D y presentación de proyectos.\n\
+• Aplicación de iluminación y diseño de ambientes.\n\n\
+DI te forma para diseñar, experimentar y presentar proyectos listos para clientes reales."
+    },
+
+    prestigio: {
+        texto:
+"Diseño de Interiores forma parte del modelo educativo de Toulouse Lautrec, institución ubicada en el **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en lograrlo.\n\n\
+Un respaldo internacional que garantiza calidad, creatividad e innovación."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con arquitectos, interioristas y expertos en retail que participan activamente en EXPODECO y medios especializados:\n\n\
+🏛 **Bruno Ferreccio:** Director de Arkilinea; experto en diseño y construcción.\n\
+🎨 **Andrea Benavides:** Arquitecta destacada en Expodeco 2024.\n\
+🛋 **Claudia Tassara:** Miembro del Comité Consultivo de Expodeco.\n\
+🏗 **César Irigoyen:** Arquitecto y colaborador de Mundo Dossier.\n\
+🛍 **Katherine Navarrete:** Visual Manager en Camila Viali y ex Saga Falabella.\n\n\
+Un equipo que diseña, construye y lidera proyectos reales en el país."
+    },
+
+    laboratorios: {
+        texto:
+"Trabajas en laboratorios equipados para desarrollar proyectos profesionales.\n\n\
+🏗 **Laboratorios:**\n\
+• Laboratorio de Modelado 3D.\n\
+• Laboratorio de Diseño de Espacios e Iluminación.\n\n\
+🔧 **Software profesional:**\n\
+• AutoCAD 2D.\n\
+• 3ds Max y SketchUp para modelado 3D.\n\
+• Revit + BIM para construcción virtual.\n\
+• BIM 360 para gestión de proyectos colaborativos.\n\n\
+Tecnología que te prepara para el entorno real del diseño de interiores."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones anuales que fortalecen tu perfil laboral mientras estudias:\n\n\
+1️⃣ **Representación del Espacio** → Asistente de diseño, dibujante 2D.\n\
+2️⃣ **Diseño del Espacio Interior** → Asesor de ventas de acabados y materiales.\n\
+3️⃣ **Proyectos Integrales** → Practicante de visual merchandising, renderista.\n\n\
+🌐 **Campo laboral:**\n\
+• Inmobiliarias y constructoras.\n\
+• Estudios y talleres de diseño interior.\n\
+• Tiendas de acabados, decoración y mobiliario.\n\
+• Departamentos de diseño en empresas.\n\
+• Emprendimiento propio y consultorías.\n\n\
+Incluye asesorías personalizadas, ofertas exclusivas y acompañamiento profesional."
+    },
+
+    internacionalidad: {
+        texto:
+"Con DI accedes a experiencias globales que amplían tu formación y visión profesional.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo (Argentina) → Licenciatura.\n\n\
+✈️ **Experiencias internacionales por país:**\n\
+Argentina – UPALERMO: Masterclass y Licenciatura.\n\
+España – UAB: Masterclass y Clases espejo.\n\
+Brasil – Feevale: Masterclass y Clases espejo.\n\
+Chile – DUOC UC: Masterclass y Clases espejo.\n\
+España – IED: Masterclass, Especialización y Summer Courses.\n\
+Colombia – UTadeo & Areandina: Masterclass y Clases espejo.\n\
+Ecuador – PUCE: Masterclass y Clases espejo.\n\
+México – Anáhuac: Masterclass y Clases espejo.\n\n\
+Además: concursos internacionales, webinars, viajes académicos y proyectos colaborativos."
+    },
+
+    comunidad: {
+        texto:
+"Nuestros egresados ya lideran proyectos dentro y fuera del país, destacando por su estilo y visión creativa.\n\n\
+🏡 **Porfirio Castro:** CEO de estudio propio; proyectos para BCP, Sodimac, Ripley y Radisson.\n\
+✨ **Deco Estudio (Paula Vecco y Karla Chávez):** Diseño residencial y comercial en Perú y el extranjero.\n\n\
+Una comunidad que inspira, emprende y transforma espacios."
+    },
+
+    grado: {
+        texto:
+"🎓 RUTA DE GRADOS Y TÍTULOS – DI (Carrera técnica de 3 años)\n\n\
+🟢 **Ruta 1:**\n\
+1️⃣ Finalizas tu carrera técnica.\n\
+2️⃣ Ingresas a la **Segunda Carrera (4 años)**.\n\
+3️⃣ Cursas el **Creative Lab** → obtienes el **Bachiller SUNEDU**.\n\
+4️⃣ Sustentas tu **Tesis Creativa** → obtienes **Licenciatura**.\n\n\
+➡️ Resultado: **Bachiller SUNEDU + Licenciado**.\n\n\
+🔵 **Ruta 2:**\n\
+1️⃣ Finalizas la carrera técnica.\n\
+2️⃣ Accedes directamente al **Creative Lab** (especialización).\n\n\
+➡️ Resultado: **Título Profesional Técnico (MINEDU)**."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán proyectos de EXPODECO, mobiliario ganador y casos de éxito de egresados.",
+        links: []
+    }
+
+};
+
+baseDatos.DDG = {
+
+    desconoce: {
+        texto:
+"Dirección y Diseño Gráfico fusiona creatividad, estrategia y tecnología para formar profesionales capaces de construir marcas con impacto. \
+Aquí aprendes branding, diseño digital, UX, interfaces, creatividad aplicada y producción gráfica, integrando herramientas de inteligencia artificial para crear key visuals, storyboards y assets profesionales desde los primeros ciclos."
+    },
+
+    diferencia: {
+        texto:
+"DDG es la única carrera especializada en **branding + dirección de arte + UX + estrategia de marca** con certificación exclusiva en Gestión y Estrategia de Marca.\n\n\
+Principales diferenciales:\n\
+• Enfoque único en branding estratégico y dirección creativa.\n\
+• Certificación exclusiva en **Gestión y Estrategia de Marca** (único en el país).\n\
+• Integración de IA desde el 2.º ciclo para key visuals, storyboards, mockups y assets digitales.\n\
+• Énfasis en experiencia de usuario: usabilidad, accesibilidad e interactividad.\n\
+• Eventos exclusivos como **Semana de Pixelarte** y **LadFest**.\n\
+• Acceso a un **grado adicional internacional** en NABA (Italia).\n\
+• Competencias globales como Adobe Certified Professional Championship.\n\n\
+Se diferencia de carreras similares porque combina creatividad, tecnología, estrategia y mercado —formando directores creativos listos para liderar marcas."
+    },
+
+    practicas: {
+        texto:
+"Trabajas con organizaciones reales desde los primeros ciclos, construyendo un portafolio potente y propósito creativo.\n\n\
+📌 **Proyectos destacados:**\n\
+• *Trazando Sueños*: campaña social para la congregación Cooperatores Veritatis.\n\
+• *Fundación Peruana contra el Cáncer*: campañas, rediseño de albergue y señalética funcional.\n\
+• *Innova tu Mercado – PNUD*: señaléticas, murales e innovación para mercados en crisis sanitaria.\n\
+• *Municipalidad de Miraflores*: rebranding y diseño estratégico de identidad visual.\n\
+• *Huaca Pucllana*: desarrollo de manual de identidad visual.\n\
+• *AMA – Meditación en Acción*: piezas visuales para programas de autogestión de salud.\n\n\
+Estas experiencias fortalecen tu portafolio real y validan tu trabajo ante marcas y agencias."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec forma parte del **Top 100 mundial del ranking WURI 2025**, compartiendo espacio con Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en lograrlo.\n\n\
+DDG se integra a este modelo educativo reconocido por innovación, creatividad e impacto social."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con directores creativos, expertos en branding y líderes de industria que trabajan con marcas top:\n\n\
+🎨 **Pilar Tabja:** Ex Directora Creativa de Belcorp y Yanbal; líder de ESIKA, LBEL y CYZONE.\n\
+📊 **Carlos Baracco:** Jurado Effie 2024; gerente general de Mood; especialista en comunicación estratégica.\n\
+🌐 **Juan Carlos Yto:** Branding para Cemento Sol, APU; publicado en Communication Arts y The Dieline.\n\
+🏆 **Raúl Cárdenas:** Branding para Toyota, Grupo Gloria, Backus e Intercorp.\n\n\
+Su experiencia real te prepara para liderar proyectos de diseño y marca."
+    },
+
+    laboratorios: {
+        texto:
+"Trabajas en laboratorios MAC profesionales diseñados para producción digital, animación, edición y diseño.\n\n\
+🖥️ **Softwares dominados:**\n\
+• Adobe CC: Photoshop, Illustrator, InDesign, After Effects, Premiere, XD y más.\n\
+• 3D y animación: Substance 3D Suite, Maya.\n\
+• Prototipado: Figma.\n\
+• Web y multimedia: Dreamweaver.\n\n\
+Infraestructura pensada para potenciar creatividad y producción profesional."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones anuales que fortalecen tu perfil y aceleran tu inserción laboral:\n\n\
+1️⃣ **Diseño y Maquetación Tridimensional (1.º año)** → Asistente 3D, prototipado, maquetas.\n\
+2️⃣ **Diseño y Creatividad (2.º año)** → Diseñador Gráfico Junior, Ilustrador, Dirección de Arte.\n\
+3️⃣ **Dirección de Identidad Visual (3.º año)** → Branding, identidad corporativa, analista visual.\n\
+4️⃣ **Gestión y Estrategia de Marca (4.º año)** → Estratega de marca, marketing digital, campañas.\n\n\
+🌐 **Campo laboral:**\n\
+• Agencias creativas, digitales y de publicidad.\n\
+• Áreas de marketing e innovación.\n\
+• Editoriales y diseño de producto.\n\
+• Estudios de branding y diseño UX.\n\
+• Consultor freelance y emprendimiento propio.\n\n\
+Incluye ofertas exclusivas, asesorías personalizadas y conexión con líderes de la industria."
+    },
+
+    internacionalidad: {
+        texto:
+"Abre tu carrera al mundo con experiencias internacionales en instituciones líderes.\n\n\
+🎓 **Grado adicional en NABA (Italia):** uno de los centros de diseño más prestigiosos de Europa.\n\n\
+🌍 **Continuidad Académica:** Universidad de Palermo (Argentina) – Licenciatura.\n\n\
+✈️ **Experiencias globales por país:**\n\
+• Argentina – UP: Licenciatura.\n\
+• Italia – NABA: Masterclass y grado adicional.\n\
+• España/Italia – IED: Máster, Masterclass, cursos de verano.\n\
+• Chile – DUOC UC: Clases espejo.\n\
+• Colombia – UTADEO y Areandina: Masterclass y clases espejo.\n\n\
+Además: concursos internacionales, webinars, convenios y proyectos colaborativos."
+    },
+
+    comunidad: {
+        texto:
+"Nuestros egresados destacan como líderes creativos en empresas top:\n\n\
+• **Melanie Yamashiro:** Product Owner en Niubiz; ex Lead UX en Interbank.\n\
+• **Drago Kolich:** Marketing y Patrocinio en Alianza Lima.\n\
+• **Cynthia Becerra:** Jefe de Packaging en Yanbal.\n\
+• **Eliana Campos:** UX Lead en Produbanco; ex Yape y ONPE.\n\
+• **Ashley Maquin (alumna):** Diseñadora del logo de la película animada *Milagros: Una osa extraordinaria*.\n\n\
+Una comunidad creativa que impulsa talento y oportunidades reales."
+    },
+
+    grado: {
+        texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – DDG (Carrera profesional de 4 años)**\n\n\
+1️⃣ Finaliza la carrera profesional (4 años). → Título profesional.\n\
+2️⃣ Ingresa al **Creative Lab**. → Obtienes el **Bachiller SUNEDU**.\n\
+3️⃣ Desarrollas tu **Tesis Creativa**. → Obtienes el **Título Profesional de Licenciado**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Licenciatura**."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán portafolios, campañas, entrevistas y proyectos destacados de estudiantes y egresados.",
+        links: []
+    }
+
+};
+
+baseDatos.DDG = {
+
+    desconoce: {
+        texto:
+"Dirección y Diseño Gráfico fusiona creatividad, estrategia y tecnología para formar profesionales capaces de construir marcas con impacto. \
+Aquí aprendes branding, diseño digital, UX, interfaces, creatividad aplicada y producción gráfica, integrando herramientas de inteligencia artificial para crear key visuals, storyboards y assets profesionales desde los primeros ciclos."
+    },
+
+    diferencia: {
+        texto:
+"DDG es la única carrera especializada en **branding + dirección de arte + UX + estrategia de marca** con certificación exclusiva en Gestión y Estrategia de Marca.\n\n\
+Principales diferenciales:\n\
+• Enfoque único en branding estratégico y dirección creativa.\n\
+• Certificación exclusiva en **Gestión y Estrategia de Marca** (único en el país).\n\
+• Integración de IA desde el 2.º ciclo para key visuals, storyboards, mockups y assets digitales.\n\
+• Énfasis en experiencia de usuario: usabilidad, accesibilidad e interactividad.\n\
+• Eventos exclusivos como **Semana de Pixelarte** y **LadFest**.\n\
+• Acceso a un **grado adicional internacional** en NABA (Italia).\n\
+• Competencias globales como Adobe Certified Professional Championship.\n\n\
+Se diferencia de carreras similares porque combina creatividad, tecnología, estrategia y mercado —formando directores creativos listos para liderar marcas."
+    },
+
+    practicas: {
+        texto:
+"Trabajas con organizaciones reales desde los primeros ciclos, construyendo un portafolio potente y propósito creativo.\n\n\
+📌 **Proyectos destacados:**\n\
+• *Trazando Sueños*: campaña social para la congregación Cooperatores Veritatis.\n\
+• *Fundación Peruana contra el Cáncer*: campañas, rediseño de albergue y señalética funcional.\n\
+• *Innova tu Mercado – PNUD*: señaléticas, murales e innovación para mercados en crisis sanitaria.\n\
+• *Municipalidad de Miraflores*: rebranding y diseño estratégico de identidad visual.\n\
+• *Huaca Pucllana*: desarrollo de manual de identidad visual.\n\
+• *AMA – Meditación en Acción*: piezas visuales para programas de autogestión de salud.\n\n\
+Estas experiencias fortalecen tu portafolio real y validan tu trabajo ante marcas y agencias."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec forma parte del **Top 100 mundial del ranking WURI 2025**, compartiendo espacio con Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en lograrlo.\n\n\
+DDG se integra a este modelo educativo reconocido por innovación, creatividad e impacto social."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con directores creativos, expertos en branding y líderes de industria que trabajan con marcas top:\n\n\
+🎨 **Pilar Tabja:** Ex Directora Creativa de Belcorp y Yanbal; líder de ESIKA, LBEL y CYZONE.\n\
+📊 **Carlos Baracco:** Jurado Effie 2024; gerente general de Mood; especialista en comunicación estratégica.\n\
+🌐 **Juan Carlos Yto:** Branding para Cemento Sol, APU; publicado en Communication Arts y The Dieline.\n\
+🏆 **Raúl Cárdenas:** Branding para Toyota, Grupo Gloria, Backus e Intercorp.\n\n\
+Su experiencia real te prepara para liderar proyectos de diseño y marca."
+    },
+
+    laboratorios: {
+        texto:
+"Trabajas en laboratorios MAC profesionales diseñados para producción digital, animación, edición y diseño.\n\n\
+🖥️ **Softwares dominados:**\n\
+• Adobe CC: Photoshop, Illustrator, InDesign, After Effects, Premiere, XD y más.\n\
+• 3D y animación: Substance 3D Suite, Maya.\n\
+• Prototipado: Figma.\n\
+• Web y multimedia: Dreamweaver.\n\n\
+Infraestructura pensada para potenciar creatividad y producción profesional."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones anuales que fortalecen tu perfil y aceleran tu inserción laboral:\n\n\
+1️⃣ **Diseño y Maquetación Tridimensional (1.º año)** → Asistente 3D, prototipado, maquetas.\n\
+2️⃣ **Diseño y Creatividad (2.º año)** → Diseñador Gráfico Junior, Ilustrador, Dirección de Arte.\n\
+3️⃣ **Dirección de Identidad Visual (3.º año)** → Branding, identidad corporativa, analista visual.\n\
+4️⃣ **Gestión y Estrategia de Marca (4.º año)** → Estratega de marca, marketing digital, campañas.\n\n\
+🌐 **Campo laboral:**\n\
+• Agencias creativas, digitales y de publicidad.\n\
+• Áreas de marketing e innovación.\n\
+• Editoriales y diseño de producto.\n\
+• Estudios de branding y diseño UX.\n\
+• Consultor freelance y emprendimiento propio.\n\n\
+Incluye ofertas exclusivas, asesorías personalizadas y conexión con líderes de la industria."
+    },
+
+    internacionalidad: {
+        texto:
+"Abre tu carrera al mundo con experiencias internacionales en instituciones líderes.\n\n\
+🎓 **Grado adicional en NABA (Italia):** uno de los centros de diseño más prestigiosos de Europa.\n\n\
+🌍 **Continuidad Académica:** Universidad de Palermo (Argentina) – Licenciatura.\n\n\
+✈️ **Experiencias globales por país:**\n\
+• Argentina – UP: Licenciatura.\n\
+• Italia – NABA: Masterclass y grado adicional.\n\
+• España/Italia – IED: Máster, Masterclass, cursos de verano.\n\
+• Chile – DUOC UC: Clases espejo.\n\
+• Colombia – UTADEO y Areandina: Masterclass y clases espejo.\n\n\
+Además: concursos internacionales, webinars, convenios y proyectos colaborativos."
+    },
+
+    comunidad: {
+        texto:
+"Nuestros egresados destacan como líderes creativos en empresas top:\n\n\
+• **Melanie Yamashiro:** Product Owner en Niubiz; ex Lead UX en Interbank.\n\
+• **Drago Kolich:** Marketing y Patrocinio en Alianza Lima.\n\
+• **Cynthia Becerra:** Jefe de Packaging en Yanbal.\n\
+• **Eliana Campos:** UX Lead en Produbanco; ex Yape y ONPE.\n\
+• **Ashley Maquin (alumna):** Diseñadora del logo de la película animada *Milagros: Una osa extraordinaria*.\n\n\
+Una comunidad creativa que impulsa talento y oportunidades reales."
+    },
+
+    grado: {
+        texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – DDG (Carrera profesional de 4 años)**\n\n\
+1️⃣ Finaliza la carrera profesional (4 años). → Título profesional.\n\
+2️⃣ Ingresa al **Creative Lab**. → Obtienes el **Bachiller SUNEDU**.\n\
+3️⃣ Desarrollas tu **Tesis Creativa**. → Obtienes el **Título Profesional de Licenciado**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Licenciatura**."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán portafolios, campañas, entrevistas y proyectos destacados de estudiantes y egresados.",
+        links: []
+    }
+
+};
+
+baseDatos.DG = {
+
+    desconoce: {
+        texto:
+"En Diseño Gráfico desarrollas una base sólida en los fundamentos del diseño: dibujo, ilustración, composición y tipografía. \
+Aprendes a crear sistemas completos de identidad visual para marcas y dominas herramientas digitales con inteligencia artificial para trabajar en publicidad, branding, editorial, diseño web, packaging y productos."
+    },
+
+    diferencia: {
+        texto:
+"DG es la única carrera técnica con enfoque integral en **fundamentos del diseño + identidad visual + producción gráfica + IA creativa**.\n\n\
+Principales diferenciales:\n\
+• Base sólida en principios esenciales: dibujo, ilustración, composición y tipografía.\n\
+• Especialistas en creación de sistemas de identidad visual completos.\n\
+• Formación versátil para publicidad, editorial, branding, web, packaging y productos.\n\
+• Dominio de software profesional + IA para acelerar procesos creativos.\n\
+• Acceso a competencias internacionales como Adobe Certified, London Calling y Copa Wacom.\n\
+• Eventos exclusivos: Semana de Pixelarte y LadFest.\n\n\
+Se diferencia de otras carreras porque prioriza la base artística y técnica que da versatilidad laboral inmediata."
+    },
+
+    practicas: {
+        texto:
+"Nuestros estudiantes destacan en concursos internacionales y eventos que fortalecen su portafolio profesional.\n\n\
+🏆 **Concursos internacionales:**\n\
+• Adobe Certified Professional – Finalista mundial (subcampeonato en EE.UU.).\n\
+• London Calling – Primer puesto con pieza creativa internacional.\n\
+• Copa Wacom Sudamericana – Primer lugar en speed paint.\n\n\
+🎨 **Eventos creativos:**\n\
+• Semana de Pixelarte: batalla de trazos, marcas invitadas y feria de emprendimientos.\n\
+• LadFest: talleres, networking y acceso a líderes de la industria.\n\n\
+Una experiencia práctica continua que eleva tu creatividad y visibilidad profesional."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec figura en el **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en obtenerlo.\n\n\
+DG forma parte de este modelo educativo reconocido internacionalmente por innovación y creatividad."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con referentes de la industria que lideran proyectos reales:\n\n\
+🎨 **Pilar Tabja:** Ex Directora Creativa de Belcorp y Yanbal.\n\
+📊 **Carlos Baracco:** Jurado Effie 2024; experto en marketing y comunicación estratégica.\n\
+🌐 **Juan Carlos Yto:** Identidad visual para Sol, APU y Caja Cusco; publicado en The Dieline.\n\
+🏆 **Raúl Cárdenas:** Branding para Grupo Gloria, Backus, Toyota e Intercorp.\n\n\
+Docentes con trayectoria que te impulsan a ser un diseñador creativo y competitivo."
+    },
+
+    laboratorios: {
+        texto:
+"Domina las herramientas más usadas por la industria en laboratorios MAC profesionales.\n\n\
+🖥️ **Softwares dominados:**\n\
+• Adobe CC: Photoshop, Illustrator, InDesign, After Effects, Premiere, XD y más.\n\
+• 3D y animación: Substance 3D Suite, Maya.\n\
+• Prototipado y diseño digital: Figma.\n\
+• Web y multimedia: Dreamweaver.\n\
+• Ilustración digital: SketchBook.\n\n\
+Laboratorios equipados para diseño, animación, edición y producción gráfica."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones que impulsan tu empleabilidad desde el primer año:\n\n\
+1️⃣ **Diseño y Maquetación Tridimensional (1.º año)** → Asistente 3D, maquetas, prototipos.\n\
+2️⃣ **Diseño y Creatividad (2.º año)** → Diseñador Junior, ilustrador, medios digitales.\n\
+3️⃣ **Dirección de Identidad Visual (3.º año)** → Branding, identidad corporativa.\n\n\
+🌐 **Campo laboral:**\n\
+• Talleres y estudios de diseño.\n\
+• Consultoría de imagen.\n\
+• Producción gráfica e imprentas.\n\
+• Agencias de publicidad y marketing.\n\
+• Freelance y emprendimiento propio.\n\n\
+Incluye asesorías de empleabilidad, ofertas exclusivas, charlas con empresas y comité empresarial."
+    },
+
+    internacionalidad: {
+        texto:
+"Amplía tu visión con experiencias académicas globales en instituciones líderes.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo (Argentina) – Licenciatura.\n\n\
+✈️ **Experiencias globales por país:**\n\
+• Argentina – UP: Licenciatura.\n\
+• España – IED: Masterclass, Máster y cursos de verano.\n\
+• Italia – NABA: Masterclass y grado adicional.\n\
+• Chile – DUOC UC: Clases espejo.\n\
+• Colombia – UTADEO y Areandina: Masterclass y clases espejo.\n\n\
+Además: concursos globales, webinars, convenios, proyectos colaborativos y cursos internacionales."
+    },
+
+    comunidad: {
+        texto:
+"DG forma parte de una comunidad creativa reconocida internacionalmente. \
+Próximamente se incluirán casos destacados de estudiantes y egresados en branding, ilustración, diseño editorial y producción gráfica."
+    },
+
+    grado: {
+        texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – DG (Carrera técnica de 3 años)**\n\n\
+🟢 **Ruta 1:**\n\
+1️⃣ Termina la carrera técnica (3 años). → **Título Profesional Técnico (MINEDU)**.\n\
+2️⃣ Ingresa a la **Segunda Carrera (4 años)**.\n\
+3️⃣ Culmina **Creative Lab**. → **Bachiller SUNEDU**.\n\
+4️⃣ Sustenta tu **Tesis Creativa**. → **Licenciatura**.\n\n\
+➡️ Resultado: **Bachiller SUNEDU + Licenciado**.\n\n\
+🔵 **Ruta 2:**\n\
+1️⃣ Termina la carrera técnica (3 años). → **Título Profesional Técnico**.\n\
+2️⃣ Accede directamente a **Creative Lab** (solo especialización).\n\n\
+➡️ Resultado: **Título Profesional Técnico (MINEDU)**."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán proyectos, campañas, ilustraciones destacadas y testimonios de éxito de estudiantes y egresados.",
+        links: []
+    }
+
+};
+
+baseDatos.DDP = {
+
+    desconoce: {
+        texto:
+"En Dirección y Diseño Publicitario fusionas creatividad con estrategia para liderar campañas reales. \
+Aprendes planning, estrategia creativa, producción publicitaria, UX/UI, marketing y gestión de proyectos, usando IA, Adobe, Figma y herramientas 3D. \
+Es la única carrera con certificación en Gestión y Estrategia Gráfico Publicitaria y cursos exclusivos como Marketing y Estrategia de Punto de Venta Digital."
+    },
+
+    diferencia: {
+        texto:
+"DDP es la única carrera profesional (4 años) que integra **creatividad + estrategia publicitaria + gestión + producción**.\n\n\
+Principales diferenciales:\n\
+• Únicos con certificación en **Gestión y Estrategia Gráfico Publicitaria**.\n\
+• Enfoque integral: estrategia, dirección de arte, marketing, UX/UI, contenido y campañas 360°.\n\
+• Más cursos estratégicos que la competencia: Planning, Marketing, Punto de Venta Digital.\n\
+• Más cursos de dibujo que otras instituciones: 3 cursos completos.\n\
+• Profundización en UX y UI en cursos separados, no fusionados.\n\
+• Formación real con proyectos para CRP, Casa Andina, Cruz Roja, Layconsa, F.P.C.C.\n\
+• Integración de IA en cursos clave: Retoque, Narrativa Audiovisual, Campañas.\n\
+• Opción de grado adicional internacional en **NABA (Italia)**.\n\n\
+Se diferencia porque forma **creativos estratégicos y líderes de campañas**, no solo diseñadores."
+    },
+
+    practicas: {
+        texto:
+"Desde el primer ciclo trabajas con organizaciones reales y proyectos de impacto.\n\n\
+🎯 **Gestión de Proyectos Animados:**\n\
+• CRP Radios – Campaña contra el cyberbullying.\n\
+• Casa Andina – Campaña 360° en plena pandemia.\n\
+• Layconsa – Campaña escolar con pauta digital.\n\
+• Fundación Peruana contra el Cáncer – Campaña creativa + rediseño de albergue.\n\
+• Cruz Roja – Plan de comunicación juvenil y campaña “Amigos de Sangre”.\n\n\
+🎨 **Eventos creativos:**\n\
+• Semana de Pixelarte: presencia de marcas, feria creativa, batalla de trazos.\n\
+• LadFest: diseño, branding, ponentes internacionales y networking.\n\n\
+Una experiencia práctica constante que construye un portafolio sólido y competitivo."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está en el **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en lograrlo.\n\n\
+DDP forma parte de este modelo educativo reconocido por su innovación y enfoque creativo."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con creativos y directores de agencias de primer nivel:\n\n\
+🎨 **Diego de la Guarda:** 20+ años como director creativo; CEO de Maku Agencia 360.\n\
+✨ **Romina de Luise:** Ex Brandlab; ganadora LAD Oro 2019 en Packaging.\n\
+🎥 **Alex Sánchez:** 20+ años en publicidad; ex Mayo, 121 Latam, Houdini y Bowie.\n\n\
+Docentes con trayectoria real en campañas, branding, producción y estrategia publicitaria."
+    },
+
+    laboratorios: {
+        texto:
+"Domina las herramientas de la industria en laboratorios MAC profesionales.\n\n\
+🖥️ **Softwares dominados:**\n\
+• Adobe CC: Photoshop, Illustrator, InDesign, After Effects, Premiere, XD, Animate.\n\
+• 3D y animación: Substance 3D Suite, Maya.\n\
+• Diseño digital: Figma.\n\
+• Multimedia y web: Dreamweaver, Dimension.\n\
+• Ilustración: SketchBook.\n\n\
+Infraestructura diseñada para producción, animación, edición, diseño digital y campañas."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares que impulsan tu empleabilidad cada año:\n\n\
+1️⃣ **Diseño y Maquetación Tridimensional (1.º año)** → Asistente de diseño 3D, prototipos.\n\
+2️⃣ **Diseño y Creatividad (2.º año)** → Diseñador Junior, ilustración, medios digitales.\n\
+3️⃣ **Dirección Publicitaria y Multimedia (3.º año)** → Ejecutivo Junior en agencias ATL/BTL.\n\
+4️⃣ **Gestión y Estrategia Gráfico Publicitaria (4.º año)** → Director Creativo Junior, Estratega de Marca, Especialista en Marketing Digital.\n\n\
+🌐 **Campo laboral:**\n\
+• Agencias ATL, BTL y digitales.\n\
+• Empresas de marketing y comunicación.\n\
+• Estudios de diseño y casas realizadoras.\n\
+• Consultorías y emprendimiento propio.\n\n\
+Incluye asesorías personalizadas, ofertas exclusivas, charlas con empresas y comité empresarial."
+    },
+
+    internacionalidad: {
+        texto:
+"Accede a formación global y oportunidades académicas internacionales.\n\n\
+🎓 **Grado adicional internacional:** NABA (Italia) – Diseño Publicitario.\n\n\
+✈️ **Continuidad Académica:** Universidad de Palermo – Licenciatura.\n\n\
+🌍 **Experiencias internacionales por país:**\n\
+• Argentina – UP: Licenciatura.\n\
+• España/Italia – IED: Máster, masterclass, cursos de verano.\n\
+• Italia – NABA: Masterclass + grado adicional.\n\
+• Chile – DUOC UC: Clases espejo.\n\
+• Colombia – UTADEO y Areandina: Masterclass y clases espejo.\n\n\
+Incluye: concursos globales, webinars, viajes, alianzas y proyectos colaborativos."
+    },
+
+    comunidad: {
+        texto:
+"DDP forma una comunidad creativa con egresados líderes en la industria:\n\n\
+• **Andrés Briceño** – Presidente y Socio en The Juju.\n\
+• **Fiorella Yaksetig** – Product Design Manager en Belcorp.\n\
+• **Piero Oliveri** – Director Creativo General en Circus Grey; campaña peruana más premiada en Cannes Lions.\n\n\
+Una comunidad que inspira, conecta y abre puertas a nivel internacional."
+    },
+
+    grado: {
+        texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – DDP (Carrera profesional de 4 años)**\n\n\
+1️⃣ Finaliza la carrera profesional de 4 años.\n\
+2️⃣ Ingresa al **Creative Lab** → Obtiene **Bachiller SUNEDU**.\n\
+3️⃣ Desarrolla y sustenta su **Tesis Creativa** → Obtiene **Licenciatura**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Licenciado**.\n\
+Ruta diseñada para consolidar una formación profesional con reconocimiento universitario."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán proyectos destacados, campañas premiadas y testimonios de estudiantes y egresados que lideran la industria publicitaria.",
+        links: []
+    }
+
+};
+
+baseDatos.GPA = {
+
+    desconoce: {
+        texto:
+"En Dirección y Gestión de Proyectos Animados lideras proyectos 2D y 3D de principio a fin. \
+Dominas Toon Boom, Autodesk Maya, ZBrush, 3D Max y Adobe Suite mientras diriges equipos, produces cortometrajes y construyes un portafolio sólido con 2 cortos al año. \
+Trabajas en el Laboratorio Wacom con Cintiq Pro 27 y vives experiencias como Animation Jam, preparando tu perfil para estudios reales de animación."
+    },
+
+    diferencia: {
+        texto:
+"GPA es la única carrera profesional centrada en **dirección + gestión + producción 2D/3D** con enfoque real de estudio.\n\n\
+Principales diferenciales:\n\
+• Producción mínima de **2 cortometrajes por año**, con especialización progresiva.\n\
+• Manejo profesional de herramientas top: Toon Boom, Maya, ZBrush, 3D Max, Adobe Suite.\n\
+• Laboratorio Wacom con Cintiq Pro 27: infraestructura de estándar internacional.\n\
+• Experiencias reales: Animation Jam (48h), InHaus y proyectos con impacto social.\n\
+• Participación nacional e internacional: Copa Wacom, Ajayu Fest, Chilemonos, NYFA.\n\
+• Únicos con certificación en **Dirección y Comercialización de Proyectos Digitales**.\n\n\
+A diferencia de otras opciones, GPA forma líderes creativos capaces de dirigir, gestionar y comercializar proyectos animados de nivel global."
+    },
+
+    practicas: {
+        texto:
+"El aprendizaje es 100% práctico, basado en producción constante y experiencias reales.\n\n\
+🏆 **Concursos y festivales:**\n\
+• Copa Wacom Sudamericana – Primer lugar (speed paint).\n\
+• Ajayu Fest – Fogón de Plata + selección oficial.\n\
+• Festival Chilemonos – Selección oficial y nominación internacional.\n\
+• Cine Las Américas – Mejor Cortometraje Estudiantil.\n\
+• Web Series and Film Festival – Semifinales.\n\
+• Silencio de la Hierba – Cortometraje con recaudación y alcance internacional.\n\n\
+🎬 **Experiencias intensivas:**\n\
+• **Animation Jam:** crea cortos en 48 horas bajo presión real.\n\
+• **Charlas exclusivas:** The Line Animation (Marvel, Gorillaz, Riot Games).\n\
+• **Ferias FPS:** exposición y venta de ilustraciones, pósters y productos.\n\
+• **Honor Talents:** ganadores a nivel Latinoamérica.\n\n\
+🎯 **Proyectos reales (TRAE):**\n\
+• “La Flor de Creatividad”: corto interactivo con IA.\n\
+• Producción y dirección para organizaciones reales.\n\n\
+Un entrenamiento que te prepara para el ritmo real de un estudio profesional."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está en el **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior de Perú y Latinoamérica en lograrlo.\n\n\
+GPA forma parte de este modelo de educación creativa y de innovación reconocido globalmente."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con animadores, directores y artistas que trabajan en grandes estudios:\n\n\
+🎬 **Rony Torres:** Animador en Spider-Man: Across the Spider-Verse.\n\
+🎮 **Paz Nieto:** Game developer; creadora de videojuegos de impacto social.\n\
+🏆 **Javier Prado:** Director del corto IDENTIDAD, premiado en OUTFEST.\n\
+🎧 **Esteban Albán:** Ingeniero de audio ganador del Grammy 2025.\n\
+✨ **Alonso Vega:** Director de Maneki Studio (Funko, Disney, Vee Friends).\n\
+🎞️ **Salazar Guegan:** Artista digital en Happy Feet, Puss in Boots, Lego Ninjago.\n\n\
+Docentes activos en la industria que te muestran cómo se trabaja en proyectos globales."
+    },
+
+    laboratorios: {
+        texto:
+"Trabaja como en un estudio real usando herramientas y espacios de nivel profesional.\n\n\
+🖥️ **Softwares dominados:**\n\
+• Toon Boom (Storyboard Pro, Harmony).\n\
+• Autodesk Maya.\n\
+• 3D Max.\n\
+• ZBrush.\n\
+• Adobe Premiere, Photoshop, Illustrator.\n\n\
+🏢 **Infraestructura:**\n\
+• Laboratorio Wacom con Cintiq Pro 27.\n\
+• Laboratorio de Modelado 3D.\n\
+• CreatiSpace – Laboratorio de prototipado e innovación con red global.\n\n\
+Todo lo necesario para animación 2D, 3D, postproducción y dirección."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones anuales que impulsan tu colocación laboral antes de graduarte:\n\n\
+1️⃣ **Storyboard y Preproducción (1.º año)** → Storyboarder, concept artist, diseñador de personajes.\n\
+2️⃣ **Producción de Animación 2D (2.º año)** → Animador 2D, productor audiovisual.\n\
+3️⃣ **Animación 3D y Postproducción (3.º año)** → Animador 3D, director junior.\n\
+4️⃣ **Dirección y Comercialización de Proyectos (4.º año)** → Director de proyectos digitales, productor interactivo.\n\n\
+🌐 **Campo laboral:**\n\
+• Estudios de animación.\n\
+• Productoras audiovisuales.\n\
+• Estudios de videojuegos.\n\
+• Proyectos transmedia.\n\
+• Dirección de producción y liderazgo creativo.\n\n\
+Incluye asesorías personalizadas, ofertas exclusivas, charlas con empresas y comité empresarial."
+    },
+
+    internacionalidad: {
+        texto:
+"Amplía tu visión con oportunidades académicas globales en instituciones de renombre.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo – Licenciatura.\n\n\
+✈️ **Experiencias globales por país:**\n\
+• Argentina – UP: Licenciatura.\n\
+• Chile – UDLA: Masterclass y clases espejo.\n\
+• EE.UU. – New York Film Academy: Máster y masterclass.\n\
+• Canadá – Vancouver Film School: Cursos de verano e invierno.\n\
+• Colombia – UTadeo / Areandina: Masterclass y clases espejo.\n\
+• España – U-TAD: Máster.\n\n\
+Además: concursos globales, webinars, eventos, clases espejo y proyectos colaborativos internacionales."
+    },
+
+    comunidad: {
+        texto:
+"GPA cuenta con una comunidad de egresados con presencia en grandes estudios internacionales:\n\n\
+• **Laura Carranza** – Productora en Le Cube (Disney, Descendientes).\n\
+• **Alonso Vega** – Co-CEO de Maneki Studio (Funko, Disney, Vee Friends).\n\
+• **Jane Holguín** – Animadora 2D (Red Animation, Mighty, Final Frontier).\n\
+• **Manu Larios** – Director y Line Producer para videoclips de SIA y JUICE WRLD.\n\
+• **Jantzen Estela** – Productor de cortos premiados por Ministerio de Cultura.\n\
+• **Sophie Raccoon** – Animadora 2D en SpindleHorse (Helluva Boss).\n\
+• **Santiago González** – Animador en Spider-Man: Across the Spider-Verse.\n\n\
+Una comunidad con impacto global que demuestra el nivel de la carrera."
+    },
+
+    grado: {
+        texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – GPA (Carrera profesional de 4 años)**\n\n\
+1️⃣ Finaliza la carrera profesional de 4 años.\n\
+2️⃣ Ingresa al **Creative Lab** → Obtiene **Bachiller SUNEDU**.\n\
+3️⃣ Desarrolla y sustenta su **Tesis Creativa** → Obtiene **Licenciatura**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Licenciado**.\n\
+Ruta diseñada para lograr reconocimiento profesional oficial a nivel universitario."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán cortos premiados, behind the scenes, proyectos transmedia destacados y testimonios de egresados que trabajan en estudios globales.",
+        links: []
+    }
+
+};
+
+baseDatos.AD = {
+
+    desconoce: {
+        texto:
+"Animación Digital es una carrera profesional técnica de 3 años donde te sumerges en la animación desde el primer ciclo. \
+Producirás al menos 2 cortos por año, desarrollarás técnicas 2D, 3D, stop motion, motion graphics, VR y AR, y aprenderás usando Toon Boom, Maya, ZBrush, 3D Max y Adobe Suite. \
+Somos Centro de Excelencia Toon Boom en Perú y contamos con egresados trabajando en producciones como Rick y Morty, Funko, Disney y Descendientes."
+    },
+
+    diferencia: {
+        texto:
+"AD es la carrera técnica más completa y especializada en **animación 2D + 3D + storytelling + producción continua**.\n\n\
+Principales diferenciales:\n\
+• Producción de **2 cortos por año** desde el inicio.\n\
+• Único **Centro de Excelencia Toon Boom** del Perú.\n\
+• Reconocimiento internacional WURI 2025 (Top 100 mundial).\n\
+• Formación integral: guion, storyboard, layout, modelado 3D, iluminación y postproducción.\n\
+• Experiencias que ningún competidor ofrece: Animation Jam x2 al año (48h), proyectos sociales y culturales.\n\
+• Egresados trabajando en estudios globales: Spider-Verse, Disney, Funko, SpindleHorse.\n\
+• Laboratorios especializados: Cintiqs, Modelado 3D y CreatiSpace.\n\n\
+A diferencia de centros que solo enseñan animación básica o software, AD te entrena como animador 2D/3D capaz de producir, dirigir y competir en festivales reales."
+    },
+
+    practicas: {
+        texto:
+"El aprendizaje es 100% práctico, con proyectos reales, concursos y cortometrajes durante los 3 años.\n\n\
+🏆 **Experiencias estimulantes:**\n\
+• **Copa Wacom Sudamericana:** Primer lugar (speed paint) – Fabiana Mariscal.\n\
+• **Ajayu Fest:**\n\
+   - 'La Selva de los Espíritus' – Fogón de Plata + acceso a Ventana Sur.\n\
+   - 'Pétalos de Amor' – Selección oficial.\n\n\
+🎬 **Proyectos por ciclo:**\n\
+• 1er año: animación 2D de 30 a 60 segundos.\n\
+• 2do año: animación 2D completa, bases de narrativa visual.\n\
+• 3er año: primer cortometraje 3D.\n\n\
+🔥 **Animation Jam (2 al año):**\n\
+Crea un corto en 48 horas con propósito social y cultural.\n\n\
+🎤 **Charlas exclusivas:**\n\
+• Laura Breaden – The Line Animation (Marvel, Gorillaz, Riot Games).\n\n\
+Una experiencia formativa que simula el ritmo real de un estudio profesional."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está entre las **100 instituciones más innovadoras del mundo** en el ranking WURI 2025, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior en Perú y Latinoamérica en obtener este reconocimiento.\n\n\
+Animación Digital forma parte de este modelo educativo premiado a nivel global."
+    },
+
+    docentes: {
+        texto:
+"Aprendes con profesionales activos en la industria internacional:\n\n\
+🎬 **Rony Torres** – Animador en Spider-Man: Across the Spider-Verse.\n\
+🎮 **Paz Nieto** – Game developer; creadora de videojuegos de impacto social.\n\
+🏆 **Javier Prado** – Director del corto IDENTIDAD (OUTFEST Perú, Berlín Short Films).\n\
+🎧 **Esteban Albán** – Ingeniero de audio, Grammy 2025.\n\
+✨ **Alonso Vega** – Director en Maneki Studio (Disney, Funko, Vee Friends).\n\
+🎞️ **Salazar Guegan** – Artista en Happy Feet, Puss in Boots y Lego Ninjago.\n\n\
+Docentes que conectan a los estudiantes con prácticas, oportunidades y la realidad global de la animación."
+    },
+
+    laboratorios: {
+        texto:
+"Infraestructura de nivel profesional para producir animación 2D y 3D.\n\n\
+🖥️ **Laboratorios y espacios especializados:**\n\
+• Laboratorio de Cintiqs (Wacom).\n\
+• Laboratorio de Modelado 3D.\n\
+• CreatiSpace – Laboratorio de fabricación digital conectado a la red global.\n\n\
+🧰 **Softwares profesionales:**\n\
+• Toon Boom (Centro de Excelencia en Perú).\n\
+• Autodesk Maya.\n\
+• 3D Max.\n\
+• ZBrush.\n\
+• Adobe Premiere, Photoshop, Illustrator.\n\n\
+🎨 **Materiales:**\n\
+• Chavant.\n\
+• Super Sculpey.\n\n\
+El ecosistema perfecto para crear animaciones, personajes, entornos y postproducción."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares que permiten trabajar desde los primeros ciclos:\n\n\
+1️⃣ **1.er año – Storyboard y Preproducción** → Storyboarder, concept artist, character designer.\n\
+2️⃣ **2.º año – Realización 2D** → Animador 2D, productor AV, diseñador de fondos.\n\
+3️⃣ **3.er año – Animación 3D y Postproducción** → Animador 3D, director junior.\n\n\
+🌐 **Campo laboral:**\n\
+• Estudios de animación.\n\
+• Productoras para cine y TV.\n\
+• Empresas multimedia.\n\
+• Agencias ATL/BTL y digitales.\n\
+• Consultoras de innovación.\n\
+• Freelance o emprendimiento propio.\n\n\
+💼 **Servicios de empleabilidad:**\n\
+• Asesorías personalizadas.\n\
+• Ofertas laborales exclusivas.\n\
+• Impulso Laboral con líderes de empresas.\n\
+• Comité empresarial para actualización del perfil profesional."
+    },
+
+    internacionalidad: {
+        texto:
+"Vive experiencias globales que amplían tu visión creativa.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo – Licenciatura.\n\n\
+✈️ **Experiencias internacionales por país:**\n\
+Argentina – UP: Licenciatura.\n\
+Chile – UDLA: Masterclass y clases espejo.\n\
+EE.UU. – NYFA: Máster y masterclass.\n\
+Canadá – Vancouver Film School: Cursos de verano e invierno.\n\
+Colombia – UTadeo / Areandina: Masterclass y clases espejo.\n\
+España – U-TAD: Máster.\n\n\
+Además:\n\
+• Clases espejo.\n\
+• Webinars globales.\n\
+• Concursos internacionales.\n\
+• Proyectos colaborativos.\n\
+• Summer & Winter Courses.\n\
+• Convenios internacionales con instituciones de prestigio."
+    },
+
+    comunidad: {
+        texto:
+"La comunidad de AD cuenta con estudiantes y egresados con reconocimiento internacional. \
+Participan en festivales, colaboran en proyectos globales y trabajan en estudios como Funko, Disney, SpindleHorse y más. \
+Próximamente se integrarán casos destacados, portafolios y testimonios."
+    },
+
+    grado: {
+        texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – Animación Digital (Carrera técnica 3 años)**\n\n\
+🟢 **Ruta 1:**\n\
+1️⃣ Finaliza su carrera técnica (3 años) → Obtiene **Título Profesional Técnico (MINEDU)**.\n\
+2️⃣ Ingresa a la **Segunda Carrera (4 años)**.\n\
+3️⃣ Culmina el **Creative Lab** → Obtiene **Bachiller SUNEDU**.\n\
+4️⃣ Desarrolla su **Tesis Creativa** → Obtiene **Licenciatura**.\n\n\
+➡️ Resultado: **Bachiller SUNEDU + Licenciado**.\n\n\
+🔵 **Ruta 2:**\n\
+1️⃣ Finaliza su carrera técnica (3 años).\n\
+2️⃣ Accede directamente al **Creative Lab**.\n\n\
+➡️ Resultado: **Título Profesional Técnico (MINEDU)**."
+    },
+
+    exito: {
+        texto:
+"Pronto se agregarán cortometrajes premiados, resultados de festivales, proyectos destacados de estudiantes y behind the scenes de Animation Jam.",
+        links: []
+    }
+
+};
+
+baseDatos.GPV = {
+
+	desconoce: {
+		texto:
+"Dirección y Gestión de Proyectos de Videojuegos es una carrera profesional de 4 años donde aprendes a liderar, planificar, producir y comercializar videojuegos desde el primer ciclo. \
+Dominarás Unity, Maya, ZBrush, C#, UX/UI, psicología del jugador, producción ejecutiva, financiamiento y propiedad intelectual. \
+Somos los únicos con doble especialización en 2D y 3D, certificación en Dirección y Comercialización de Proyectos Digitales y proyectos reales con impacto social publicados en Apple Store y Google Play."
+	},
+
+	diferencia: {
+		texto:
+"GPV es la carrera más completa para liderar, gestionar y producir videojuegos con enfoque estratégico global.\n\n\
+Principales diferenciales:\n\
+• Únicos con **certificación en Dirección y Comercialización de Proyectos Digitales**.\n\
+• Doble especialización: **Videojuegos 2D** y **Videojuegos 3D** (ISIL solo ofrece una certificación fusionada).\n\
+• Enfocados en **proyectos reales de impacto**: videojuegos para la Marina de Guerra, Turismo Cuida, ONG ARBIO, etc.\n\
+• Desarrollas **videojuegos desde el primer ciclo** usando Unity.\n\
+• Publicación real de videojuegos en **Google Play y Apple Store**.\n\
+• Game Challenge exclusivo: crea videojuegos en **48 horas** con asesoría profesional.\n\
+• Somos sede oficial del **Lima Game Jam**.\n\
+• Malla con enfoque **global y exportador** (coproducción internacional, modelos de negocio globales, coolhunting y tendencias globales).\n\
+• Únicos con curso de **Propiedad Intelectual especializado en videojuegos**.\n\
+• Laboratorios profesionales: **Cintiq Pro 27** + CreatiSpace.\n\
+• Proyectos reales y sociales alineados a los **ODS ONU**.\n\
+• Modelado 3D, assets, niveles, UX, narrativa, producción ejecutiva y financiamiento internacional.\n\n\
+Ninguna institución combina producción, dirección, estrategia, impacto y visión global como GPV."
+	},
+
+	practicas: {
+		texto:
+"GPV te ofrece experiencias profesionales reales desde el inicio.\n\n\
+🎮 **Game Challenge – Exclusivo TLS:**\n\
+Evento de 48 horas para crear videojuegos con impacto social. \
+Recibes mentoría en narrativa, música, psicología, diseño, producción y programación.\n\n\
+🌎 **Lima Game Jam:**\n\
+Somos sede oficial. Más de 200 participantes crean juegos en 48h, con networking, testing y workshops.\n\n\
+🏛️ **Proyectos con organizaciones reales (TRAES):**\n\
+Videojuegos creados para resolver problemas reales:\n\
+• **Defensora Shihua** – Protege bosque amazónico (ALIADO: ARBIO). Más de **30,000 m² de bosque salvados** por los jugadores.\n\
+• **Cuidemos el Mar** – Videojuego oficial de la **Marina de Guerra del Perú** y Fundación Grau.\n\
+• **Reborn** – Videojuego ambiental educativo creado en 48h.\n\
+• **Inka Rush y Kero Sagrado** – Promueven identidad cultural y turismo en Ollantaytambo.\n\n\
+Todo esto construye un portafolio sólido y orientado al impacto social y la industria real."
+	},
+
+	prestigio: {
+		texto:
+"Toulouse Lautrec está en el **Top 100 mundial** de instituciones más innovadoras según el ranking WURI 2025, junto a Harvard y MIT. \
+Somos la primera institución de educación superior en Perú y Latinoamérica en ser reconocida en este ranking. \
+GPV forma parte de este ecosistema educativo innovador y de clase mundial."
+	},
+
+	docentes: {
+		texto:
+"Aprende con líderes de la industria del videojuego:\n\n\
+🎮 **Carlos Salazar Campos** – Lead Game Designer en Bamtang Games. Experiencia en títulos para Nintendo Switch, PS4, PS5, Xbox Series y Steam, incluidos Avatar, Nickelodeon Kart Racers y Looney Tunes.\n\
+🎮 **Paz Nieto** – Desarrolladora de 'Kero Sagrado' y ‘15 millones’, videojuegos de impacto social.\n\n\
+Docentes activos que trabajan en proyectos internacionales y conectan a los estudiantes con la industria real."
+	},
+
+	laboratorios: {
+		texto:
+"🏢 **Infraestructura profesional:**\n\
+• Laboratorio **Cintiq Pro 27** – Ilustración, diseño de assets y UI con precisión profesional.\n\
+• **CreatiSpace** – Laboratorio de innovación y prototipado para testeo y desarrollo de videojuegos.\n\n\
+🧰 **Softwares que aprenderás:**\n\
+• Unity (motor profesional para 2D/3D y multiplataforma).\n\
+• Maya, ZBrush, Blender (modelado y animación 3D).\n\
+• Photoshop, Illustrator.\n\
+• Autodesk Suite.\n\
+• C# para lógica del juego.\n\
+• SQL para bases de datos.\n\n\
+Todo lo que necesitas para producir videojuegos competitivos y listos para publicar."
+	},
+
+	empleabilidad: {
+		texto:
+"🏅 **Certificaciones modulares anuales:**\n\n\
+1️⃣ **1.er año – Diseño y Preproducción 2D** → Game Designer Junior, Pixel Artist, Character Designer, UI/UX Jr.\n\
+2️⃣ **2.º año – Producción 2D y primeros proyectos 3D** → Animador 2D, Modelador 3D Jr, QA Tester.\n\
+3️⃣ **3.er año – Desarrollo 3D y Gestión Técnica** → Level Designer, Artista Técnico 3D, Diseñador para VR/AR.\n\
+4️⃣ **4.º año – Dirección y Comercialización** → Game Producer, Product Manager Jr, Project Manager Digital.\n\n\
+🌐 **Campo laboral:**\n\
+• Estudios de videojuegos.\n\
+• Distribuidoras y publishers.\n\
+• Empresas multimedia.\n\
+• Agencias digitales y web.\n\
+• Desarrollo de apps interactivas.\n\
+• Freelance y emprendimientos.\n\n\
+💼 **Servicios de empleabilidad TLS:**\n\
+Asesorías personalizadas, ofertas exclusivas, Impulso Laboral y comité empresarial para el ajuste del perfil profesional al mercado real."
+	},
+
+	internacionalidad: {
+		texto:
+"Vive experiencias globales para potenciar tu perfil profesional.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo (Argentina) – Licenciatura.\n\n\
+🌍 **Experiencias globales por país:**\n\
+• Argentina – UP: Licenciatura.\n\
+• Canadá – Vancouver Film School: Cursos de verano / invierno + masterclass.\n\
+• Chile – UDLA: Masterclass y clases espejo.\n\
+• Colombia – Areandina: Masterclass y clases espejo.\n\
+• EE.UU. – NYFA: Masterclass y Máster.\n\
+• España – U-TAD: Máster.\n\n\
+Además:\n\
+• Masterclasses con referentes internacionales.\n\
+• Clases espejo.\n\
+• Webinars globales.\n\
+• Convenios internacionales para proyectos colaborativos.\n\
+• Summer & Winter Courses."
+	},
+
+	comunidad: {
+		texto:
+"Nuestros estudiantes y egresados destacan en industria nacional e internacional.\n\n\
+⭐ **Lorenzo Delgiudice:** Project Manager en NorthSouth Studios (USA) y actualmente Business Analyst en **Globant**, empresa global que trabaja con Google, Disney y EA.\n\
+⭐ **Brando Canchanya:** Ganador del **Game Maker’s Toolkit Game Jam** (internacional) con su videojuego ‘Lanzón Monolítico’ premiado por innovación.\n\n\
+Más casos de éxito y proyectos destacados se irán integrando."
+	},
+
+	grado: {
+		texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – Carrera profesional de 4 años (GPV)**\n\n\
+1️⃣ Finaliza su carrera profesional (4 años).\n\
+2️⃣ Ingresa al **Creative Lab** → Obtiene el **grado de Bachiller SUNEDU**.\n\
+3️⃣ Realiza su **Tesis Creativa** → Obtiene el **Título de Licenciado**.\n\n\
+➡️ **Resultado final:** Bachiller SUNEDU + Licenciado.\n\n\
+Esta ruta te permite acceder al máximo reconocimiento académico en Perú y abrir puertas a posgrados y mejores oportunidades laborales."
+	},
+
+	exito: {
+		texto:
+"Pronto se integrarán videojuegos publicados, trailers, gameplays, premiaciones, casos TRAES y los mejores proyectos del Game Challenge.",
+		links: []
+	}
+
+};
+
+baseDatos.DVJ = {
+
+	desconoce: {
+		texto:
+"DVJ es una carrera profesional técnica de 3 años donde aprenderás a diseñar, producir y desarrollar videojuegos y experiencias digitales desde el primer año. \
+Somos la única institución donde tus videojuegos pueden ser publicados en Apple Store y Google Play, con una formación sólida en narrativa interactiva, diseño 2D y 3D, programación básica, UX/UI, arte digital y creación de experiencias con impacto emocional y social. \
+Durante la carrera participarás en proyectos reales alineados a los ODS, desarrollando videojuegos para instituciones y causas de alto impacto."
+	},
+
+	diferencia: {
+		texto:
+"Diseño de Videojuegos y Entretenimiento Digital es único por su enfoque práctico, social y creativo.\n\n\
+Principales diferenciales:\n\
+• Únicos en **desarrollar videojuegos desde el primer año**.\n\
+• Únicos en **publicar videojuegos de estudiantes en Apple Store y Google Play**.\n\
+• Enfoque en **narrativa interactiva**, creando historias donde las decisiones del jugador afectan la trama.\n\
+• Dos **Game Jams anuales** con propósito social y cultural.\n\
+• Game Challenge exclusivo: desarrolla videojuegos en **48 horas** dentro del campus con asesoría profesional.\n\
+• Proyectos reales con impacto nacional (bosque amazónico, conservación marina, etc.).\n\
+• Laboratorios profesionales: **Cintiq Pro 27** y CreatiSpace.\n\
+• Softwares de la industria global: Unity, Maya, ZBrush, Photoshop, Illustrator, C#.\n\
+• Malla enfocada en experiencias significativas, impacto emocional y propósito.\n\
+• Formación creativa y multidisciplinaria: diseño, arte, narrativa y experiencia digital.\n\n\
+Ningún otro programa combina creatividad, tecnología, impacto social y publicación real como DVJ."
+	},
+
+	practicas: {
+		texto:
+"Vivirás experiencias reales desde tu primer año, construyendo un portafolio sólido y funcional.\n\n\
+🎮 **Game Challenge TLS – Exclusivo:**\n\
+Evento de 48h para crear videojuegos que aborden problemáticas reales alineadas a los ODS ONU.\n\n\
+🎮 **2 Game Jams anuales:**\n\
+Con impacto social y cultural, donde trabajas bajo presión, haces networking y publicas demos jugables.\n\n\
+🎮 **Lima Game Jam – Casa anfitriona oficial:**\n\
+Más de 200 asistentes cada año, creando videojuegos en 48 horas con workshops, testing y mentorías.\n\n\
+🏛️ **Proyectos reales con impacto social:**\n\
+• **Defensora Shihua:** Protege bosque amazónico; jugadores han salvado más de 30,000 m².\n\
+• **Cuidemos el mar:** Videojuego oficial de la Marina de Guerra del Perú y Fundación Grau.\n\n\
+DVJ te conecta desde el inicio con retos reales, instituciones y público nacional."
+	},
+
+	prestigio: {
+		texto:
+"Toulouse Lautrec forma parte del **Top 100 mundial** del ranking WURI 2025, junto a Harvard y MIT. \
+Somos la primera Escuela Superior del Perú y Latinoamérica en ingresar al ranking, respaldando la calidad e innovación que caracteriza a DVJ."
+	},
+
+	docentes: {
+		texto:
+"Docentes referentes de la industria del videojuego:\n\n\
+🎮 **Carlos Salazar Campos** – Lead Game Designer en Bamtang Games. Experiencia en juegos para Nintendo Switch, PS5, Xbox Series X/S y Steam.\n\
+🎮 **Paz Nieto** – Desarrolladora de ‘Kero Sagrado’ y ‘15 millones’, videojuegos con impacto social.\n\n\
+Docentes activos que llevan a la carrera visión real de la industria profesional."
+	},
+
+	laboratorios: {
+		texto:
+"🏢 **Infraestructura profesional:**\n\
+• Laboratorios **Cintiq Pro 27 (Wacom)** para ilustración y diseño digital.\n\
+• **CreatiSpace:** laboratorio de prototipado y testeo.\n\n\
+🧰 **Softwares que dominarás:**\n\
+• Unity – Desarrollo de videojuegos 2D/3D.\n\
+• Maya, Blender, ZBrush – Modelado y animación 3D.\n\
+• Photoshop e Illustrator – Arte digital y assets.\n\
+• Autodesk Suite.\n\
+• C# – Programación.\n\
+• SQL – Bases de datos según需求.\n\n\
+Listo para crear videojuegos completos desde cero."
+	},
+
+	empleabilidad: {
+		texto:
+"🏅 **Certificaciones modulares anuales:**\n\n\
+1️⃣ **1.er año – Diseño y Preproducción 2D** → Game Designer Jr, Pixel Artist, Storyboarder, UI/UX Jr.\n\
+2️⃣ **2.º año – Producción 2D + primeros proyectos 3D** → Animador 2D, Modelador 3D Jr, QA Tester.\n\
+3️⃣ **3.er año – Desarrollo 3D y gestión técnica** → Level Designer, Artista Técnico 3D, diseñador VR/AR.\n\n\
+🌐 **Campo laboral:**\n\
+• Estudios de videojuegos.\n\
+• Agencias digitales y BTL.\n\
+• Startups.\n\
+• Empresas de desarrollo móvil.\n\
+• Productoras multimedia.\n\
+• Consultoras de innovación.\n\
+• Freelance y emprendimientos.\n\n\
+💼 **Servicios de empleabilidad TLS:**\n\
+Asesorías personalizadas, ofertas exclusivas, talleres y vinculación directa con empresas del sector."
+	},
+
+	internacionalidad: {
+		texto:
+"Vive oportunidades globales para elevar tu perfil profesional.\n\n\
+🎓 **Continuidad Académica:** Universidad de Palermo (Argentina) – Licenciatura.\n\n\
+🌍 **Experiencias internacionales:**\n\
+• Argentina – UP: Licenciatura.\n\
+• Canadá – Vancouver Film School: Cursos de verano/invierno + masterclass.\n\
+• Chile – UDLA: Masterclass y clases espejo.\n\
+• Colombia – Areandina: Masterclass y clases espejo.\n\
+• EE.UU. – NYFA: Masterclass y Máster.\n\
+• España – U-TAD: Máster.\n\n\
+Además:\n\
+• Clases espejo con universidades globales.\n\
+• Webinars internacionales.\n\
+• Masterclasses con expertos del mundo gamer.\n\
+• Proyectos colaborativos globales.\n\
+• Summer & Winter Courses."
+	},
+
+	comunidad: {
+		texto:
+"Nuestra comunidad está conectada con el mundo real de los videojuegos.\n\n\
+Egresados de DVJ trabajan en empresas internacionales como:\n\
+• **Bamtang Games**\n\
+• **Nimble Giant**\n\
+• **Leap Game Studios**\n\
+• **Mr. Ios**\n\
+• **Net Dreams**\n\
+• **Globant**\n\n\
+Una comunidad orientada a la industria, al crecimiento creativo y al impacto real."
+	},
+
+	grado: {
+		texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – Carrera técnica de 3 años (DVJ)**\n\n\
+🟢 **Ruta 1 – Segunda Carrera + Creative Lab + Tesis Creativa**\n\
+1️⃣ Terminas tu carrera técnica de 3 años → obtienes **Título Profesional Técnico (MINEDU)**.\n\
+2️⃣ Ingresas a la **Segunda Carrera** (4 años).\n\
+3️⃣ Culminas **Creative Lab** → Obtienes el **Grado de Bachiller SUNEDU**.\n\
+4️⃣ Desarrollas tu **Tesis Creativa** → Obtienes **Título de Licenciado**.\n\n\
+➡️ Resultado: **Título Técnico + Bachiller SUNEDU + Licenciado**.\n\n\
+🔵 **Ruta 2 – Creative Lab directo**\n\
+1️⃣ Terminas tu carrera técnica.\n\
+2️⃣ Accedes a **Creative Lab**.\n\
+➡️ Resultado: **Título Profesional Técnico (MINEDU)**."
+	},
+
+	exito: {
+		texto:
+"Pronto se integrarán los mejores videojuegos publicados, trailers, casos de éxito, premiaciones y proyectos destacados de DVJ.",
+		links: []
+	}
+
+};
+
+baseDatos.DPIT = {
+
+	desconoce: {
+		texto:
+"DPIT es una carrera profesional de 4 años que forma diseñadores capaces de crear productos inteligentes, sostenibles y con impacto real. \
+Combina diseño, tecnología, prototipado, innovación y estrategia para transformar necesidades reales en soluciones tangibles. \
+Aprenderás con proyectos reales desde el inicio, experiencias inmersivas como Hack Day, certificación en Gestión y Desarrollo de Productos Inteligentes, y talleres prácticos en cada ciclo. \
+Prototiparás en FabLab y CreatiSpace usando herramientas como Rhino, AutoCAD, Keyshot, impresión 3D, CNC, AR, VR e IoT."
+	},
+
+	diferencia: {
+		texto:
+"DPIT destaca por integrar diseño, tecnología e innovación con enfoque social.\n\n\
+Principales diferenciales:\n\
+• Única carrera que integra **diseño + IoT + UX + Service Design + prototipado avanzado**.\n\
+• Hack Day exclusivo: crea soluciones reales en **10 horas**.\n\
+• Certificación única en **Gestión y Desarrollo de Productos Inteligentes**.\n\
+• Prototipado real en **FabLab** y **CreatiSpace** con impresión 3D, CNC, AR, VR y IoT.\n\
+• Cursos exclusivos que solo DPIT posee: IoT, Service Design, Sketching aplicado, Concept Design, Marketing.\n\
+• Formación para diseñar **productos inteligentes y conectados**.\n\
+• Proyectos reales con impacto social: juguetes inclusivos, diseño sostenible, movilidad urbana, economía circular.\n\
+• Oportunidad de obtener **grado adicional en NABA (Italia)**.\n\
+• Enfoque en innovación, creatividad aplicada y estrategia.\n\n\
+DPIT forma diseñadores listos para liderar proyectos reales con visión tecnológica y responsabilidad social."
+	},
+
+	practicas: {
+		texto:
+"Experimentarás retos reales desde los primeros ciclos.\n\n\
+🟦 **Hack Day – Exclusivo de TLS:**\n\
+Reto de 10 horas para solucionar problemas reales de organizaciones. Ejemplo: organizADOR para OMA RESCATA.\n\n\
+🟩 **Proyectos reales con propósito:**\n\
+• **Survike:** Bicicletas hechas con chatarra de autos.\n\
+• **Eco-Shark:** Contenedor desmontable para limpieza de playas.\n\
+• **Wawa:** Juguete inclusivo para niños con autismo donado a Abrazandotea.\n\n\
+🟧 **Eventos y competencias:**\n\
+Participación en concursos nacionales e internacionales que potencian visibilidad y experiencia.\n\n\
+DPIT te conecta con empresas, ONGs y organizaciones reales desde tu formación."
+	},
+
+	prestigio: {
+		texto:
+"Toulouse Lautrec está en el **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela Superior del Perú y Latinoamérica en ingresar al ranking, respaldando la calidad e innovación que caracteriza a DPIT."
+	},
+
+	docentes: {
+		texto:
+"Docentes con experiencia internacional y proyectos premiados:\n\n\
+• **Rony Torres Villarruel** – Animador en *Spiderman: Across the Spider-Verse*.\n\
+• **Paz Nieto** – Game developer de videojuegos con impacto social.\n\
+• **Javier Prado** – Director ganador de OUTFEST Perú y nominado al Festival de Berlín.\n\
+• **Esteban Albán Celis** – Engineer ganador del Grammy 2025.\n\
+• **Alonso Vega Peña** – Director de Maneki Studio (Disney, Funko, Moose Toys).\n\
+• **Salazar Guegan Pierre** – Artista digital en *Happy Feet*, *Puss in Boots*, *Walking with Dinosaurs*.\n\n\
+Docentes que llevan visión real de la industria del diseño, producto y tecnología."
+	},
+
+	laboratorios: {
+		texto:
+"Infraestructura profesional para prototipado real:\n\n\
+🏢 **CreatiSpace:** Laboratorio para proyectos con IA, IoT, VR, AR, drones, Arduino y Raspberry Pi.\n\n\
+🏭 **FabLab Toulouse:** Parte de la red internacional de laboratorios digitales:\n\
+• Impresoras 3D FDM y SLA.\n\
+• CNC.\n\
+• Corte láser.\n\
+• Lapiceros 3D.\n\
+• Scanner 3D.\n\n\
+🧰 **Softwares profesionales:**\n\
+• AutoCAD – diseño técnico.\n\
+• Rhinoceros – modelado 3D complejo.\n\
+• Keyshot – render fotorrealista.\n\
+• Integración con IA, AR, VR e IoT.\n\n\
+Una plataforma moderna para crear, prototipar y validar productos reales."
+	},
+
+	empleabilidad: {
+		texto:
+"Certificaciones modulares que aceleran tu empleabilidad desde el inicio:\n\n\
+1️⃣ Presentación de Producto.\n\
+2️⃣ Diseño de Producto.\n\
+3️⃣ Innovación de Producto.\n\
+4️⃣ Gestión y Desarrollo de Productos Inteligentes.\n\n\
+🌐 **Campo laboral:**\n\
+• Empresas de innovación y desarrollo.\n\
+• Estudios de diseño de producto e industrial.\n\
+• Empresas de packaging y envases.\n\
+• Laboratorios de prototipado.\n\
+• Consultoras creativas.\n\
+• Startups tecnológicas.\n\
+• Industria de manufactura.\n\
+• Emprendimiento propio.\n\n\
+🎤 **Toulouse Talks:**\n\
+Masterclasses con referentes del MIT y Harvard.\n\n\
+💼 **Servicios de empleabilidad TLS:**\n\
+Asesorías, ofertas exclusivas, charlas empresariales y networking profesional."
+	},
+
+	internacionalidad: {
+		texto:
+"DPIT te conecta con experiencias globales en arte, diseño y tecnología.\n\n\
+🎓 **NABA – Italia:** Grado adicional y acceso a bolsa de trabajo europea.\n\n\
+🎓 **Continuidad Académica – Universidad de Palermo (Argentina):** Licenciatura.\n\n\
+🌍 **Experiencias globales por país:**\n\
+• Argentina – UP.\n\
+• Colombia – UTADEO y AREANDINA.\n\
+• España / Italia – IED.\n\
+• Italia – NABA.\n\n\
+Incluye:\n\
+• Clases espejo.\n\
+• Masterclasses internacionales.\n\
+• Summer & Winter Courses.\n\
+• Proyectos colaborativos globales.\n\
+• Convenios internacionales.\n\
+• Concursos y viajes académicos."
+	},
+
+	comunidad: {
+		texto:
+"Una comunidad que vive del diseño, la innovación y la tecnología.\n\n\
+Egresados destacados:\n\
+• **Eder Vivanco:** Jefe de Diseño y Manufactura en JEBI, desarrolla soluciones con IA para minería y ha trabajado en el Ministerio de Comercio Exterior y Turismo.\n\n\
+La comunidad DPIT está orientada a proyectos con impacto real, emprendimiento y liderazgo creativo."
+	},
+
+	grado: {
+		texto:
+"🎓 **RUTA DE GRADOS Y TÍTULOS – DPIT (4 años)**\n\n\
+1️⃣ Culminas tu carrera profesional de 4 años.\n\
+2️⃣ Ingresas al **Creative Lab** → Obtienes **Grado de Bachiller SUNEDU**.\n\
+3️⃣ Desarrollas tu **Tesis Creativa** → Obtienes **Título de Licenciado**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Título de Licenciado**.\n\n\
+Esta ruta te brinda reconocimiento académico equivalente al universitario, ampliando oportunidades laborales y educativas."
+	},
+
+	exito: {
+		texto:
+"Pronto se integrarán casos de éxito, prototipos, proyectos ganadores, concursos internacionales y productos destacados de DPIT.",
+		links: []
+	}
+
+};
+
+baseDatos.DGM = {
+
+	desconoce: {
+		texto:
+"Es una carrera profesional de 4 años que forma diseñadores y gestores de moda capaces de crear colecciones sostenibles, innovadoras y con visión estratégica. \
+Aprenderás diseño, gestión, tecnología aplicada a la moda, biomateriales, fabricación digital, corte láser, impresión 3D y soft robotics. \
+Somos los únicos con certificación modular en Moda Sostenible y vivirás experiencias como 3D Fashion Week, Perú Moda, Colombiamoda y la pasarela profesional Balcon Fashion Show."
+	},
+
+	diferencia: {
+		texto:
+"DGM se diferencia por su enfoque en **moda sostenible, innovación tecnológica, gestión estratégica y experiencias globales reales**.\n\n\
+Principales diferenciales:\n\
+• Únicos con **certificación modular en Diseño de Moda y Colecciones Sostenibles** (upcycling, zero waste, biomateriales, fabricación digital).\n\
+• Enfoque único en **ready to wear** para el sector retail (Saga Falabella, ZARA, etc.).\n\
+• Integración real de **IA, corte láser, impresión 3D y soft robotics** desde el FabLab.\n\
+• Acceso anticipado a la **3D Fashion Week**.\n\
+• Pasarela profesional de fin de carrera: **Balcon Fashion Show**.\n\
+• Participación internacional en **Perú Moda, Colombiamoda e IYDC Beijing**.\n\
+• Cursos tecnológicos aplicados: patronaje digital, biomateriales, Audaces, Illustrator, Rhinoceros.\n\
+• Proyectos reales con organizaciones con propósito: Juguete Pendiente, Mujeres Tejedoras, Orígenes, Mujeres Aymaras.\n\n\
+Es una carrera que combina moda, sostenibilidad, tecnología y gestión."
+	},
+
+	practicas: {
+		texto:
+"Experiencias prácticas desde el primer año para desarrollar un portafolio sólido.\n\n\
+👗 **Balcon Fashion Show – Pasarela profesional**\n\
+Cierre de carrera presentando tu colección junto a diseñadores reconocidos.\n\n\
+🎪 **Eventos clave:**\n\
+• *3D Fashion Week* – Moda + tecnología (corte láser, impresión 3D, soft robotics).\n\
+• *Colombiamoda 2024* – Participación real, stands y colecciones presentadas.\n\
+• *Perú Moda* – Exposición y networking con marcas líderes.\n\
+• *IYDC Beijing* – Estudiantes finalistas y ganadores internacionales.\n\n\
+🏭 **TRAES (Trabajos aplicados a empresas reales):**\n\
+• Pijamas Felices – Juguete Pendiente + INSN.\n\
+• Mujeres Tejedoras de Colombia – Workshop internacional.\n\
+• Orígenes – Vogue Latinoamérica.\n\
+• Fundación Área Andina – Clase espejo con IA aplicada a moda.\n\
+• Proyecto Mujeres Aymaras – Diseño contemporáneo con impacto social.\n\n\
+DGM es altamente experiencial y orientada a proyectos reales desde el inicio."
+	},
+
+	prestigio: {
+		texto:
+"Toulouse Lautrec está entre las **100 instituciones más innovadoras del mundo (WURI 2025)** junto a Harvard y MIT. \
+Primera Escuela Superior del Perú y Latinoamérica en llegar a este ranking, validando la calidad internacional de DGM."
+	},
+
+	docentes: {
+		texto:
+"Docentes destacados, activos en la industria de la moda:\n\n\
+• **Vania Tafur** – Finalista Concurso de Diseño Bilbao 2024, creadora de contenido digital.\n\
+• **Vanessa Asmat** – Directora creativa y fundadora de su marca, experta en producción y colecciones.\n\
+• **David Canchis** – Fundador de Lowbudgetstudio y Shop Maldito; ha trabajado con Renzo Costa, Footloose, Exit y Saga Falabella.\n\
+• **Katherine Flores** – Diseñadora de Mentha & Chocolate y Fina; líder en moda femenina.\n\n\
+Son profesionales que llevan la moda peruana y global a las aulas."
+	},
+
+	laboratorios: {
+		texto:
+"Infraestructura profesional para moda y fabricación digital.\n\n\
+👗 **Talleres Especializados:**\n\
+• Confección industrial (recta, remalladora, recubridora).\n\
+• Sublimación y bordado.\n\
+• Patronaje y corte industrial.\n\
+• Maniquíes de tallaje internacional.\n\n\
+🧪 **FabLab & CreatiSpace:**\n\
+• Corte láser para patrones y detalles.\n\
+• Impresión 3D para accesorios y estructuras.\n\
+• Soft robotics para prendas con movimiento.\n\
+• Biomateriales.\n\
+• Prototipado digital con Rhinoceros, Corel, Illustrator.\n\n\
+🖥️ **Software profesional:**\n\
+• Adobe Suite (Photoshop, Illustrator).\n\
+• Corel Draw.\n\
+• Autodesk.\n\
+• Adobe Color.\n\
+• Audaces nivel 1 y 2.\n\
+• Rhinoceros.\n\n\
+Tecnología de vanguardia para crear y producir moda en la práctica."
+	},
+
+	empleabilidad: {
+		texto:
+"Certificaciones modulares que impulsan tu empleabilidad desde el inicio:\n\n\
+1️⃣ **Representación de prendas de vestir** – Asistente de diseño, practicante de confección.\n\
+2️⃣ **Desarrollo de producto** – Ilustrador, asistente de producción, diseño técnico.\n\
+3️⃣ **Diseño de moda y colecciones sostenibles** – Diseñador de accesorios, backstage, styling.\n\
+4️⃣ **Gestión y comercialización de moda** – Diseñador, brand manager, stylist, comprador, desarrollador de producto.\n\n\
+💼 **Campo laboral:**\n\
+• Retail de moda y accesorios.\n\
+• Marcas comerciales nacionales e internacionales.\n\
+• Estudios de indumentaria y diseño.\n\
+• Empresas textiles y de confección.\n\
+• Consultorías de imagen y styling.\n\
+• Emprendimientos de moda.\n\
+• Freelance de diseño o producción.\n\
+• Instituciones de promoción del sector textil.\n\n\
+📌 **Servicios de empleabilidad TLS:**\n\
+Asesorías, ofertas exclusivas, networking, impulsos laborales y comité empresarial."
+	},
+
+	internacionalidad: {
+		texto:
+"DGM te conecta con la escena global de la moda.\n\n\
+🎓 **Continuidad Académica – Universidad de Palermo (Argentina):** Obtén licenciatura.\n\n\
+🌍 **Experiencias por país:**\n\
+• **Argentina** – UP.\n\
+• **España / Italia** – IED.\n\
+• **Colombia** – UTADEO y Areandina.\n\n\
+Incluye:\n\
+• Clases espejo.\n\
+• Masterclasses globales.\n\
+• Summer & Winter Courses.\n\
+• Proyectos internacionales.\n\
+• Participación en concursos globales.\n\
+• Viajes académicos.\n\
+• Networking en ferias internacionales.\n\n\
+Formación con visión mundial y competitiva."
+	},
+
+	comunidad: {
+		texto:
+"Una comunidad creativa que vive la moda.\n\n\
+Egresados destacados:\n\
+• **Samara García** – Representante del Perú en IYDC Beijing y participante de 3D Fashion Week.\n\
+• **Carolina Herrera** – Ganadora Pijama Kotex 2019.\n\
+• **Michel Luna** – Finalista Jóvenes Creadores al Mundo.\n\
+• **Hakira Quispe** – Finalista Beyond Fashion Runway México 2024.\n\
+• **Catterina Suárez** – Cofundadora de MIW 360, consultora internacional.\n\n\
+Historias reales de éxito que inspiran."
+	},
+
+	grado: {
+		texto:
+"🎓 **Ruta de Grados y Títulos – DGM (4 años)**\n\n\
+1️⃣ Culminas la carrera profesional de 4 años.\n\
+2️⃣ Ingresas a **Creative Lab** → Obtienes **Grado de Bachiller SUNEDU**.\n\
+3️⃣ Realizas la **Tesis Creativa** → Obtienes **Título de Licenciado**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Título Profesional de Licenciado**.\n\n\
+Equivalente al nivel universitario, ampliando oportunidades en el Perú y el extranjero."
+	},
+
+	exito: {
+		texto:
+"Se irán incorporando casos de éxito adicionales: colecciones destacadas, pasarelas, premios y participación internacional.",
+		links: []
+	}
+
+};
+
+baseDatos.DITP = {
+
+    desconoce: {
+        texto:
+"Carrera profesional de 4 años donde aprendes a dirigir, innovar y transformar modelos de negocio sostenibles. \
+Fusiona creatividad, análisis financiero, estrategia de mercado y dominio tecnológico. \
+Somos los únicos con certificación en Análisis de Mercado y Estrategias Comerciales, cursos como IA para los Negocios, Comportamiento del Consumidor y Estrategia de Mercado. \
+Trabajarás con Power BI, Google Analytics, Semrush y simuladores como Company Game, resolviendo desafíos reales junto a BCP, CARE y Aldeas Infantiles SOS."
+    },
+
+    diferencia: {
+        texto:
+"DITP se diferencia por combinar **innovación + análisis de mercado + gestión empresarial + tecnología**.\n\n\
+Principales diferenciales:\n\
+• Únicos con **IA para los Negocios**, aplicada a procesos estratégicos y automatización.\n\
+• Línea completa en **marketing y mercado**: Comportamiento del Consumidor, Investigación de Mercados y Tendencias, Marketing Trends, Estrategia de Mercado y Gestión para E-Commerce.\n\
+• Línea financiera sólida: Matemática para los Negocios, Estadística, Contabilidad, Análisis de Costos, Dirección Financiera y Evaluación de Proyectos.\n\
+• **Simuladores empresariales**: Company Game y Business Game.\n\
+• Únicos con **certificación modular en Análisis del Mercado y Estrategias Comerciales**.\n\
+• Semana I y Semana Empresarial con retos reales de BCP, CARE y Aldeas Infantiles.\n\
+• Enfoque fuerte en innovación: Innovación y Cocreación de Valor, Diseño Estratégico, Laboratorios de Innovación.\n\
+• Formación tecnológica desde el inicio: Excel avanzado, Power BI, Semrush, GA, Visio, Miro.\n\n\
+Es la carrera más equilibrada entre negocio, innovación, tecnología y estrategia."
+    },
+
+    practicas: {
+        texto:
+"Experiencia real desde el primer año.\n\n\
+📌 **Semana I – Reto Empresarial**\n\
+Resuelve desafíos para Aldeas Infantiles SOS, BCP y CARE usando Toulouse Thinking. Varias propuestas se implementan.\n\n\
+📌 **Talleres prácticos por ciclo:**\n\
+• Taller de Administración y Dirección de Negocios Digitales.\n\
+• Innovación y Cocreación de Valor.\n\
+• Laboratorios de Innovación.\n\
+• Investigación de Mercados y Tendencias.\n\
+• Estrategia Comercial.\n\n\
+📌 **Simuladores empresariales:**\n\
+• Company Game – Gestión estratégica.\n\
+• Business Game – Operación de una compañía real.\n\n\
+DITP te entrena para tomar decisiones reales desde el inicio."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec pertenece al **Top 100 mundial del ranking WURI 2025**, junto a Harvard y MIT. \
+Somos la primera Escuela de Educación Superior del Perú y Latinoamérica en lograr este reconocimiento en innovación educativa."
+    },
+
+    docentes: {
+        texto:
+"Docentes líderes en banca, tecnología, marketing y transformación empresarial:\n\n\
+• **Andrés Flores (BCP)** – Premios IAB 2022 y 2023; especialista en brand management.\n\
+• **Carlos Baracco (Mood Peru)** – Ex Young & Rubicam y Leo Burnett; ganador Effie.\n\
+• **Faviola Díaz (Credicorp)** – Líder en ecosistemas digitales.\n\
+• **Deivis Vásquez (Google Brasil)** – Experto en marketing digital y transformación.\n\
+• **María Galarreta (Social Trends)** – Ganadora del Mejor Podcast de Marketing 2023.\n\
+• **Augusto Ayesta (Trend PR)** – Especialista en reputación y comunicación estratégica.\n\n\
+Docentes activos que conectan la carrera con el mercado real."
+    },
+
+    laboratorios: {
+        texto:
+"Infraestructura moderna y herramientas empresariales reales.\n\n\
+🧪 **Laboratorios y espacios:**\n\
+• Creative Space – Innovación, prototipado y creatividad.\n\
+• FabLab – Fabricación digital y diseño de productos.\n\
+• Laboratorios iMac y PC de alto rendimiento.\n\n\
+🛠️ **Software profesional:**\n\
+• Excel – análisis financiero.\n\
+• Power BI – visualización y análisis de datos.\n\
+• Semrush – SEO/SEM.\n\
+• Google Analytics – comportamiento digital.\n\
+• Company Game y Business Game – simuladores empresariales.\n\
+• Visio – modelado de procesos.\n\
+• Miro, Kahoot!, Menti – trabajo colaborativo.\n\n\
+Todo para aprender con tecnología usada por empresas reales."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares anuales que te permiten trabajar rápido:\n\n\
+1️⃣ **1.er año** – Análisis de Procesos Administrativos.\n\
+2️⃣ **2.º año** – Análisis del Mercado y Estrategias Comerciales.\n\
+3️⃣ **3.er año** – Desarrollo e Innovación en Modelos de Negocio.\n\
+4️⃣ **4.º año** – Dirección de Transformación Empresarial.\n\n\
+📈 **Certificaciones adicionales:** Google Ads & Analytics (Google Partner) e IBM (AI, Agile, UX, Sostenibilidad, Design Thinking).\n\n\
+💼 **Campo laboral:**\n\
+• Proyectos de inversión.\n\
+• Compras.\n\
+• Startups y empresas familiares.\n\
+• Innovación y nuevos negocios.\n\
+• Investigación de mercados.\n\
+• Business Intelligence.\n\
+• Consultoría.\n\
+• E-commerce.\n\
+• Responsabilidad social.\n\n\
+📌 **Servicios de Empleabilidad TLS:** CV, entrevistas, asesorías, ofertas exclusivas, impulso laboral y comité empresarial."
+    },
+
+    internacionalidad: {
+        texto:
+"Experiencias globales que amplían tu visión profesional.\n\n\
+🎓 **Continuidad académica:** Universidad de Palermo (Argentina) → Licenciatura.\n\n\
+🌍 **Experiencias internacionales:**\n\
+• Argentina – UP: Licenciatura, masterclass, clases espejo.\n\
+• Chile – DUOC UC: Clases espejo, masterclass.\n\
+• Colombia – UTADEO, Areandina: Masterclasses y proyectos.\n\
+• España / Italia – IED: Máster y cursos de verano.\n\n\
+Incluye webinars globales, viajes académicos, proyectos colaborativos, concursos, y alianzas internacionales."
+    },
+
+    comunidad: {
+        texto:
+"La carrera aún no cuenta con un bloque consolidado de egresados destacados, pero se incorporará próximamente. \
+Actualmente se resaltan docentes referentes y la participación constante de estudiantes en Semana I y proyectos con empresas reales."
+    },
+
+    grado: {
+        texto:
+"🎓 **Ruta de Grados y Títulos – DITP (4 años)**\n\n\
+1️⃣ Finalizas la carrera profesional (4 años).\n\
+2️⃣ Ingresas al **Creative Lab** → Obtienes el **Grado de Bachiller SUNEDU**.\n\
+3️⃣ Desarrollas la **Tesis Creativa** → Obtienes el **Título Profesional de Licenciado**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Licenciado**, equivalente al nivel universitario."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán casos de éxito, proyectos destacados y resultados de Semana I.",
+        links: []
+    }
+
+};
+
+baseDatos.NDI = {
+
+    desconoce: {
+        texto:
+"Carrera profesional de 4 años centrada en dirigir y transformar negocios en entornos digitales. \
+Une innovación empresarial, tecnología y análisis estratégico. \
+Cuenta con una línea exclusiva en negocios digitales, con cursos como Business Intelligence, IA para los Negocios, Fintech, Lean Operations y E-Commerce. \
+Dominarás Power BI, Semrush, Google Analytics y simuladores como Company Game, aplicando todo en Semana I con retos reales para BCP, CARE y Aldeas Infantiles SOS."
+    },
+
+    diferencia: {
+        texto:
+"NDI se diferencia por su enfoque único en **transformación digital + innovación + análisis de datos + negocios digitales**.\n\n\
+Principales diferenciales:\n\
+• Línea formativa completa en **negocios digitales**, ausente en otras instituciones.\n\
+• Cursos exclusivos: **IA para los Negocios**, Fintech, Crowdfunding, Lean Operations, Desarrollo de Productos Digitales.\n\
+• Línea financiera sólida: Contabilidad, Análisis de Costos, Finanzas para la Toma de Decisiones.\n\
+• Énfasis real en comercio digital: E-Business, M-Business, E-Commerce.\n\
+• Simuladores empresariales: **Company Game y Business Game**.\n\
+• Únicos con certificación modular en **Análisis del Mercado y Estrategias Comerciales**.\n\
+• Semana I con desafíos empresariales implementables.\n\
+• Softwares profesionales desde el inicio: Power BI, Semrush, GA, Miro, Visio.\n\n\
+NDI es la carrera más orientada al ecosistema digital y la innovación aplicada."
+    },
+
+    practicas: {
+        texto:
+"Aprendizaje aplicado desde el primer ciclo.\n\n\
+📌 **Semana I – Semana Empresarial**\n\
+Reto intensivo con Toulouse Thinking para resolver problemas reales de Aldeas Infantiles SOS, BCP y CARE.\n\
+Muchas soluciones son implementadas.\n\n\
+📌 **Talleres prácticos por ciclo:**\n\
+• Taller de Administración y Dirección de Negocios Digitales.\n\
+• Innovación y Cocreación de Valor.\n\
+• Desarrollo de Productos Digitales.\n\
+• Investigación de Mercados y Tendencias.\n\
+• Marketing Trends.\n\n\
+📌 **Simuladores de negocios:**\n\
+• Company Game – Estrategia.\n\
+• Business Game – Operación.\n\n\
+La carrera está diseñada para aprender haciendo."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está en el **Top 100 del ranking WURI 2025**, junto a Harvard y MIT, \
+siendo la primera Escuela de Educación Superior del Perú y Latinoamérica incluida por innovación educativa."
+    },
+
+    docentes: {
+        texto:
+"Docentes líderes en marketing digital, transformación empresarial y negocios tecnológicos:\n\n\
+• **Andrés Flores (BCP)** – Estratega digital con Premios IAB.\n\
+• **Carlos Baracco (Mood Perú)** – Ex Y&R, Leo Burnett. Ganador Effie.\n\
+• **Faviola Díaz (Credicorp)** – Experta en ecosistemas digitales.\n\
+• **Deivis Vásquez (Google Brasil)** – Experto en transformación digital.\n\
+• **María Galarreta (Social Trends)** – Especialista en reputación; premio Mejor Podcast de Marketing.\n\
+• **Augusto Ayesta (Trend PR)** – Líder en comunicación estratégica.\n\n\
+Ellos conectan tu formación con el mercado real."
+    },
+
+    laboratorios: {
+        texto:
+"Espacios modernos y herramientas empresariales reales.\n\n\
+🧪 **Laboratorios:**\n\
+• Creative Space – Innovación y prototipado.\n\
+• FabLab – Fabricación digital.\n\
+• Laboratorios iMac y PC – Alto rendimiento.\n\n\
+🛠️ **Software profesional:**\n\
+• Excel – Finanzas.\n\
+• Power BI – Datos.\n\
+• Semrush – SEO.\n\
+• Google Analytics – Comportamiento digital.\n\
+• Company Game / Business Game – Simulación.\n\
+• Visio – Procesos.\n\
+• Miro, Kahoot!, Menti – Colaboración.\n\n\
+Todo orientado al negocio digital."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares que te permiten trabajar incluso antes de terminar la carrera:\n\n\
+1️⃣ **1.er año** – Análisis de Procesos Administrativos.\n\
+2️⃣ **2.º año** – Análisis del Mercado y Estrategias Comerciales.\n\
+3️⃣ **3.er año** – Diseño de Estrategias para Negocios Digitales.\n\
+4️⃣ **4.º año** – Dirección Estratégica de Negocios Digitales.\n\n\
+📈 **Certificaciones adicionales:** Google Ads y Analytics (Google Partner), IBM en AI, Agile, UX, Design Thinking, Sostenibilidad.\n\n\
+💼 **Campo laboral:**\n\
+• Marketing y marketing digital.\n\
+• Startups y nuevos negocios.\n\
+• E-commerce.\n\
+• Innovación empresarial.\n\
+• Transformación digital.\n\
+• Desarrollo de proyectos.\n\
+• Consultoría.\n\
+• Incubadoras.\n\
+• Negocios propios.\n\n\
+📌 Servicios de empleabilidad: asesorías, ofertas exclusivas, impulsos laborales, comité empresarial."
+    },
+
+    internacionalidad: {
+        texto:
+"Experiencias globales reales.\n\n\
+🎓 **Continuidad académica · Universidad de Palermo (Argentina)** → Licenciatura.\n\n\
+🌍 **Experiencias internacionales:**\n\
+• Argentina – UP: Licenciatura y masterclasses.\n\
+• Chile – DUOC UC: Masterclasses, clases espejo.\n\
+• Colombia – UTADEO, Areandina: Colaboraciones y proyectos.\n\
+• España / Italia – IED: Máster y cursos de verano.\n\n\
+Incluye masterclasses globales, viajes, concursos, webinars y alianzas con universidades del mundo."
+    },
+
+    comunidad: {
+        texto:
+"La comunidad se fortalece a través de Semana I, retos empresariales, Toulouse Talks y Creativos Conectados. \
+Se incorporarán próximamente egresados destacados en transformación digital, startups y marketing digital."
+    },
+
+    grado: {
+        texto:
+"🎓 **Ruta de Grados y Títulos – NDI (4 años)**\n\n\
+1️⃣ Finalizas la carrera profesional (4 años).\n\
+2️⃣ Accedes al **Creative Lab** → obtienes el **Grado de Bachiller SUNEDU**.\n\
+3️⃣ Realizas la **Tesis Creativa** → obtienes el **Título Profesional de Licenciado**.\n\n\
+➡️ Resultado final: **Bachiller SUNEDU + Licenciado**, con validez y reconocimiento profesional."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán casos de éxito vinculados a e-commerce, proyectos digitales, startups y estrategias de negocio.",
+        links: []
+    }
+
+};
+
+baseDatos.MKT = {
+
+    desconoce: {
+        texto:
+"Carrera profesional técnica de 3 años enfocada en marketing, marketing digital y estrategias comerciales. \
+Se dicta en modalidad semipresencial y a distancia. \
+Forma profesionales capaces de analizar el mercado, ejecutar campañas, gestionar canales comerciales y adaptarse a las tendencias del marketing actual."
+    },
+
+    diferencia: {
+        texto:
+"Principales diferenciales de la carrera de Marketing en TLS:\n\
+• TLS está en el TOP 100 WURI 2025 por innovación educativa.\n\
+• Semana i: interacción directa con empresas líderes y retos reales.\n\
+• Somos Google Partner: puedes certificarte en Google Ads y Google Analytics.\n\
+• Talleres aplicados desde el primer ciclo con metodología Toulouse Thinking.\n\
+• Clases Espejo internacionales y proyectos 360.\n\
+• Parte de INNpulsa, una de las redes de emprendedores más importantes del país.\n\
+• Certificaciones modulares anuales para trabajar desde el primer año.\n\
+TLS combina marketing tradicional + digital + innovación + práctica real, algo que no ofrecen otros institutos del mismo nivel."
+    },
+
+    practicas: {
+        texto:
+"En TLS aprendes haciendo desde el primer ciclo.\n\n\
+📌 Semana i: Semana de Innovación Empresarial donde resuelves retos reales con empresas líderes.\n\
+📌 Talleres aplicados cada ciclo para proyectos reales.\n\
+📌 Metodología Toulouse Thinking para desarrollar creatividad y solución de problemas.\n\
+📌 Proyectos 360 con estudiantes de Latinoamérica gracias a las Clases Espejo.\n\n\
+La carrera está diseñada para que salgas con portafolio real desde el inicio."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está entre las **100 instituciones más innovadoras del mundo (WURI 2025)**, \
+compartiendo ranking con Harvard y MIT. \
+Primera Escuela de Educación Superior del Perú y Latinoamérica en ingresar al ranking."
+    },
+
+    docentes: {
+        texto:
+"Docentes expertos en marketing, marketing digital, estrategia comercial y análisis de mercado. \
+Muchos de ellos trabajan activamente en agencias, empresas de consumo masivo y áreas digitales. \
+Incluye especialistas certificados por Google que enseñan herramientas actuales de la industria."
+    },
+
+    laboratorios: {
+        texto:
+"Infraestructura digital alineada al marketing moderno:\n\
+• Laboratorios iMac y PC para creación de piezas digitales.\n\
+• Herramientas Google (Analytics, Ads) por ser Google Partner.\n\
+• Plataformas colaborativas: Miro, Menti, Kahoot.\n\
+• Acceso a software de análisis y gestión comercial.\n\n\
+Acompañado de entornos y experiencias prácticas como Semana i e INNpulsa Toulouse."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares que elevan tu empleabilidad desde el primer año:\n\n\
+1️⃣ 1er año → **Análisis del Mercado y Estrategias Comerciales**\n\
+2️⃣ 2do año → **Ejecución de Estrategias para el Desarrollo de Productos**\n\
+3️⃣ 3er año → **Gestión de Estrategias para Canales Comerciales**\n\n\
+💼 Campo laboral:\n\
+• Marketing y marketing digital.\n\
+• Consultorías y agencias.\n\
+• Empresas de bienes y servicios de cualquier rubro.\n\
+• Empresas familiares (¿quieres saber cómo potenciar la tuya?).\n\
+• Emprendimientos propios.\n\n\
+Servicios de empleabilidad: asesorías, ofertas exclusivas, comité empresarial e impulso laboral."
+    },
+
+    internacionalidad: {
+        texto:
+"Amplia red internacional con experiencias globales reales:\n\n\
+🌍 **Argentina** – Universidad de Palermo (Masterclass y Licenciatura)\n\
+🇧🇷 **Brasil** – Universidade Feevale (Masterclass, clases espejo)\n\
+🇨🇱 **Chile** – DUOC UC (Masterclass, clases espejo)\n\
+🇨🇴 **Colombia** – Areandina y UTADEO (Masterclass, clases espejo)\n\
+🇪🇨 **Ecuador** – PUCE (Masterclass, clases espejo)\n\
+🇪🇸 **España** – IED y UAB (Masterclass, especialización, summer course)\n\
+🇲🇽 **México** – Universidad Anáhuac (Masterclass, clases espejo)\n\
+🇺🇸 **Estados Unidos** – IBM (certificaciones en aula)\n\n\
+Incluye proyectos internacionales, webinars, concursos y colaboración con estudiantes de LATAM."
+    },
+
+    comunidad: {
+        texto:
+"Comunidad creativa e innovadora: INNpulsa Toulouse, Semana i, Clases Espejo con LATAM. \
+El ecosistema desarrolla networking, emprendimiento y colaboración real entre estudiantes, egresados y empresas."
+    },
+
+    grado: {
+        texto:
+"🎓 **Ruta de grados y títulos para Marketing (3 años)**\n\n\
+🟢 **Ruta 1 – Para obtener Bachiller y Licenciatura:**\n\
+1. Finalizas la carrera técnica (3 años) → obtienes Título Profesional Técnico MINEDU.\n\
+2. Ingresas a la **Segunda Carrera (4 años)**.\n\
+3. Culminas Creative Lab → obtienes **Bachiller SUNEDU**.\n\
+4. Realizas la Tesis Creativa → obtienes **Licenciado**.\n\n\
+🔵 **Ruta 2 – Sin bachiller:**\n\
+1. Finalizas tu carrera técnica.\n\
+2. Accedes directamente a Creative Lab.\n\
+➡️ Resultado: **Título Profesional Técnico (MINEDU)**."
+    },
+
+    exito: {
+        texto:
+"Próximamente se integrarán casos de éxito de estudiantes y egresados de Marketing en agencias, retail, e-commerce y emprendimientos.",
+        links: []
+    }
+
+};
+
+baseDatos.MEI = {
+
+    desconoce: {
+        texto:
+"Carrera profesional de 4 años orientada a formar líderes estratégicos capaces de diseñar campañas disruptivas, \
+analizar tendencias, dominar marketing digital y comercial, e innovar con el uso de data y tecnologías emergentes. \
+Se dicta en modalidad semipresencial y a distancia."
+    },
+
+    diferencia: {
+        texto:
+"Principales diferenciales de MEI frente a otras instituciones:\n\
+• Línea formativa exclusiva en Marketing Digital y Comercial (Programática, Analytics, Growth, Branding Estratégico).\n\
+• Dominas herramientas como Google Ads, Power BI, Semrush y Meta Business Suite.\n\
+• Profesores referentes que trabajan en Google, BCP, Credicorp y agencias líderes.\n\
+• Semana i: retos reales con BCP, CARE y Aldeas Infantiles SOS.\n\
+• Proyectos aplicados a empresas desde el primer ciclo (portafolio real).\n\
+• Únicos con cursos de Publicidad Programática, Programática & Planificación 1 y 2.\n\
+• Únicos con Fotografía aplicada al Marketing dentro de la malla.\n\
+• Integración real de IA desde el 2do ciclo.\n\
+TLS ofrece un enfoque estratégico + creativo + tecnológico realmente único en el mercado."
+    },
+
+    practicas: {
+        texto:
+"En MEI aprendes haciendo desde el primer día.\n\n\
+📌 Semana i: Resuelves desafíos reales para BCP, CARE y Aldeas Infantiles SOS.\n\
+📌 Proyectos aplicados para empresas reales en cada ciclo.\n\
+📌 Campañas digitales y estrategias 360 para marcas reales.\n\
+📌 Portafolio profesional antes de egresar.\n\n\
+Ejemplos de proyectos reales:\n\
+• OMA – Campaña digital para adopción simbólica de animales.\n\
+• Marie Dextre – Estrategia digital para marca de moda artesanal.\n\
+• Kunan – Posicionamiento para emprendimientos sociales.\n\
+• Sonidos del Ande – Marketing turístico cultural.\n\
+• WUF – Marketing de contenidos y campañas de adopción.\n\
+• Turismo Cuida – Estrategias inbound para turismo sostenible."
+    },
+
+    prestigio: {
+        texto:
+"Toulouse Lautrec está entre las **100 instituciones más innovadoras del mundo (WURI 2025)**, al lado de Harvard y MIT. \
+Primera Escuela de Educación Superior de Perú y Latinoamérica en ingresar al ranking. \
+Estudiar MEI es estudiar en una institución reconocida internacionalmente por su innovación."
+    },
+
+    docentes: {
+        texto:
+"Docentes de élite que trabajan actualmente en empresas líderes:\n\
+• Andrés Flores – BCP\n\
+• Carlos Baracco – MOOD, ex Y&R y Leo Burnett\n\
+• Faviola Díaz – Credicorp\n\
+• Deivis Vásquez – Google Brasil\n\
+• María Galarreta – Social Trends\n\
+• Augusto Ayesta – Trend PR\n\
+Todos con experiencia real en marketing digital, estrategia, data y medios."
+    },
+
+    laboratorios: {
+        texto:
+"Infraestructura tecnológica de nivel profesional:\n\
+• Creative Space – laboratorio de innovación.\n\
+• Fab Lab – fabricación digital y prototipado.\n\
+• Laboratorios iMac y PC para marketing, diseño y análisis de datos.\n\
+• Software profesional: Power BI, Semrush, Google Analytics, Adobe, Canva, Company Game, Business Game.\n\
+• Plataformas colaborativas: Miro, Notion, Kahoot, Menti."
+    },
+
+    empleabilidad: {
+        texto:
+"Certificaciones modulares que te permiten trabajar desde el primer año:\n\n\
+1️⃣ 1er año → **Investigación de Mercados y Tendencias**\n\
+   – Analista de investigación, insights, tendencias.\n\n\
+2️⃣ 2do año → **Planificación Estratégica y Desarrollo de Marca**\n\
+   – Planner, estratega de marca, branding consultant.\n\n\
+3️⃣ 3er año → **Analytics y Toma de Decisiones**\n\
+   – Analista digital, métricas, performance, data.\n\n\
+4️⃣ 4to año → **Publicidad Programática y Medios Digitales**\n\
+   – Media planner, comprador programático, performance manager.\n\n\
+💼 Campo laboral:\n\
+Marketing, marketing digital, comercial, innovación, nuevos productos, agencias, consultorías y emprendimientos.\n\
+Servicios de empleabilidad TLS: asesorías personalizadas, ofertas exclusivas, comité empresarial e impulso laboral."
+    },
+
+    internacionalidad: {
+        texto:
+"Experiencias globales que potencian el perfil profesional del estudiante:\n\n\
+🌍 **Argentina** – Universidad de Palermo (Licenciatura)\n\
+🇨🇴 **Colombia** – UTADEO y AREANDINA (Masterclass y Clases Espejo)\n\n\
+Además:\n\
+• Clases espejo con universidades del mundo.\n\
+• Masterclasses con líderes globales.\n\
+• Participación en concursos internacionales.\n\
+• Viajes académicos y visitas a empresas.\n\
+• Proyectos colaborativos globales.\n\
+• Summer & Winter Courses."
+    },
+
+    comunidad: {
+        texto:
+"Casos de éxito de estudiantes y egresados:\n\
+• Giovanni Montaldo – KAM en Alcance Agency, actor y músico.\n\
+• Jolie Mejía – Especialista en contenidos y marketing inbound junto a WUF.\n\
+• Daniel Rey – Ganador TRAE Crowdfunding OMA, trabaja en Cencosud.\n\
+• Berny Lerzundi – Ganador TRAE, emprendedor vitivinícola.\n\
+Una comunidad que vive del marketing, la innovación y la creatividad."
+    },
+
+    grado: {
+        texto:
+"🎓 **Ruta de grados y títulos (carrera de 4 años)**\n\n\
+1️⃣ Finalizas tu carrera profesional de 4 años → obtienes Título Profesional Técnico de nivel superior.\n\
+2️⃣ Ingresas a **Creative Lab** → obtienes el **grado de Bachiller** (SUNEDU).\n\
+3️⃣ Realizas la **Tesis Creativa** → obtienes el **Título Profesional de Licenciado**.\n\n\
+Resultado final:\n\
+**Bachiller SUNEDU + Licenciado profesional**"
+    },
+
+    exito: {
+        texto:
+"Más casos y evidencias de éxito se irán integrando al sistema, incluyendo proyectos TRAES, campañas 360 y logros en empleabilidad.",
+        links: []
+    }
+
+};
+
+
+
+
+
+
+
+
+        function mostrarInfo() {
+            const carrera = document.getElementById("carrera").value;
+            const checkboxes = document.querySelectorAll(".checkbox-group input:checked");
+            const resultado = document.getElementById("resultado");
+            resultado.innerHTML = "";
+
+            if (!carrera || checkboxes.length === 0) {
+                alert("Por favor selecciona una carrera y al menos una prioridad.");
+                return;
+            }
+
+            checkboxes.forEach((cb) => {
+                const prioridad = cb.value;
+                const info = baseDatos[carrera]?.[prioridad];
+
+                if (info) {
+                    const bloque = document.createElement("div");
+                    bloque.classList.add("bloque");
+                    bloque.innerHTML = `
+            <h3>📌 ${cb.parentElement.textContent.trim()}</h3>
+            <p style="white-space: pre-line;">${info.texto || "Información pendiente de agregar."}</p>
+            ${info.video ? `<iframe src="${info.video}" allowfullscreen></iframe>` : ""}
+            <div class="links">
+              ${info.links ? info.links.map(l => `<a href="${l.url}" target="_blank">🔗 ${l.nombre}</a>`).join("") : ""}
+            </div>
+          `;
+                    resultado.appendChild(bloque);
+                }
+            });
+
+            resultado.style.display = "block";
+        }
+
+        function limpiarFiltros() {
+            document.getElementById("carrera").value = "";
+
+            document.querySelectorAll(".checkbox-group input").forEach(cb => cb.checked = false);
+            const resultado = document.getElementById("resultado");
+            resultado.style.display = "none";
+            resultado.innerHTML = "";
+        }
+    </script>
+</body>
+
+</html>
